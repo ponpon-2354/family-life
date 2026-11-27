@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Family Life! | 一族の人生ゲーム</title>
+<title>Family Life! 日本語版 | 一族の人生ゲーム</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#fff7e8;--card:#fff;--ink:#33261a;--sub:#8a7460;--accent:#e86a4a;--accent2:#f2a541;--good:#3d9970;--bad:#d64545;--line:#f0ddc4;--blue:#4a7de8}
@@ -11,16 +11,16 @@ body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-seri
 .wrap{max-width:560px;margin:0 auto;padding:12px 12px 40px}
 h1{font-size:26px;margin:10px 0 2px;text-align:center}
 .tagline{text-align:center;color:var(--sub);font-size:13px;margin:0 0 14px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(180,120,40,.08)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 3px 0 rgba(180,120,40,.12)}
 input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:12px;margin:6px 0 10px}
-.btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;margin:8px 0;color:#fff;background:var(--accent)}
+.btn{display:block;width:100%;border:none;border-radius:16px;padding:14px;font-size:17px;font-weight:800;cursor:pointer;margin:8px 0;color:#fff;background:var(--accent);box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .btn:active{transform:scale(.98)}
 .btn.sub{background:#fff;color:var(--accent);border:2px solid var(--accent)}
 .btn.blue{background:var(--blue)}.btn.green{background:var(--good)}.btn.gold{background:var(--accent2);color:#5b3a00}
 .btn:disabled{opacity:.38}
 .btn.small{padding:10px;font-size:14px;margin:4px 0}
 .chips{display:flex;gap:8px}
-.chips button{flex:1;padding:12px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.chips button{flex:1;padding:12px 6px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:15px;font-weight:700;cursor:pointer}
 .chips button.on{border-color:var(--accent);background:#ffe9e2;color:var(--accent)}
 .topbar{display:flex;justify-content:space-between;align-items:center;background:#33261a;color:#ffe9c9;border-radius:14px;padding:10px 14px;margin-bottom:10px;font-weight:700}
 .topbar.money{color:#ffd76a}
@@ -33,11 +33,12 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 .bar.track{height:10px;background:#f3e7d3;border-radius:6px;overflow:hidden}
 .bar.fill{height:100%;border-radius:6px;transition:width.4s}
 .tabs{display:flex;gap:6px;margin-bottom:12px}
-.tabs button{flex:1;padding:11px 0;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.tabs button{flex:1;padding:11px 0;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
 .tabs button.on{background:var(--ink);color:#ffe9c9;border-color:var(--ink)}
 #eventBox.evTitle{font-size:19px;font-weight:800;margin:2px 0 6px}
 #eventBox.evDesc{font-size:15px;line-height:1.65;color:#574433}
-.choice{display:block;width:100%;text-align:left;background:#fff8ec;border:2px solid var(--line);border-radius:14px;padding:13px;margin:8px 0;font-size:15px;cursor:pointer}
+#eventBox.evWho{display:inline-block;background:#e8f0ff;color:var(--blue);border-radius:8px;padding:2px 9px;font-size:12px;font-weight:800;margin-bottom:6px}
+.choice{display:block;width:100%;text-align:left;background:#fff8ec;border:2px solid var(--line);border-radius:16px;padding:13px;margin:8px 0;font-size:15px;cursor:pointer;box-shadow:0 3px 0 rgba(180,120,40,.15)}
 .choice b{display:block;font-size:16px}
 .choice span{color:var(--sub);font-size:12.5px}
 .choice:active{border-color:var(--accent)}
@@ -58,46 +59,63 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 .houseRow{border:2px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
 .houseRow.now{border-color:var(--good);background:#f2fbf6}
 .houseRow.hn{font-weight:800;font-size:16px}
-.warn{background:#ffe3e3;border-color:#f3b8b8}
 .hidden{display:none!important}
-.center{text-align:center}
-.big{font-size:34px}
 .kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.kv b{font-size:15px}
+.famRow{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.famCard{flex:none;width:104px;text-align:center;background:#fff8ec;border:2px solid var(--line);border-radius:14px;padding:9px 4px}
+.famCard.fi{font-size:32px}
+.famCard.fn{font-weight:800;font-size:13.5px}
+.famCard.fd{font-size:11px;color:var(--sub);line-height:1.45}
+.miniBar{height:6px;background:#f3e7d3;border-radius:4px;overflow:hidden;margin-top:4px}
+.miniBar div{height:100%;background:#f2a541}
+#sceneBox svg{width:100%;height:auto;display:block;border-radius:14px}
+.evBanner{border-radius:14px;padding:10px 12px;margin:-4px -4px 10px;background:linear-gradient(135deg,#ffe3ef,#fff3da)}
+.startScene{margin:0 0 12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<!-- スタート画面 -->
 <div id="startScreen">
 <h1>🏠 Family Life!</h1>
-<p class="tagline">生まれて、学んで、働いて、恋をして、家族を作る。<br>そして次の世代へ――年単位で進む一族の物語。</p>
+<p class="tagline">日本語版 ― 20歳、就職から始まる一族の物語。<br>働いて、恋をして、子どもを育て、家系図を広げよう。</p>
+<div class="card startScene"><div id="demoScene"></div><p class="note" style="text-align:center;margin:6px 0 0">▲ こんなふうに家族がリビングに集まるよ（家のグレードで部屋も変わる）</p></div>
 <div class="card">
-<label style="font-weight:800">主人公の名前</label>
+<label style="font-weight:800">主人公の名前（20歳）</label>
 <input type="text" id="nameInput" maxlength="10" placeholder="例：さくら">
 <label style="font-weight:800">性別</label>
-<div class="chips" style="margin:6px 0 12px">
-<button id="gM" class="on" onclick="pickGender('男')">👦 男の子</button>
-<button id="gF" onclick="pickGender('女')">👧 女の子</button>
+<div class="chips" style="margin:6px 0 10px">
+<button id="gM" class="on" onclick="pickGender('男')">👨 男</button>
+<button id="gF" onclick="pickGender('女')">👩 女</button>
 </div>
-<button class="btn yearBtn" onclick="startGame()">🌱 人生をはじめる</button>
+<label style="font-weight:800">最終学歴</label>
+<div class="chips" style="margin:6px 0 12px">
+<button id="e0" onclick="pickEdu(0)">🎒 高卒</button>
+<button id="e1" onclick="pickEdu(1)">🛠 専門卒</button>
+<button id="e2" class="on" onclick="pickEdu(2)">🎓 大卒</button>
+</div>
+<button class="btn yearBtn" onclick="startGame()">💼 就職活動をはじめる</button>
 <button class="btn sub hidden" id="continueBtn" onclick="continueGame()">▶ つづきから遊ぶ</button>
-<p class="note">遊び方：毎年「1年進む」を押すとイベントが起きるよ。選択でステータスとお金が変わる。1年に1回だけ「今年の行動」もできる。死んだら子どもが跡を継いで一族は続いていく！</p>
+<p class="note">遊び方：20歳の就職先選びからスタート。毎年「1年進む」で家族全員にイベントが起きるよ。子どもが生まれたら、その子の進学や進路も親のあなたが決める。家族全員の幸福と総資産を育てて、家系図を広げよう！</p>
 </div>
 <div class="card">
-<div class="kv"><span>🎯 目標</span><b>一族の幸福と総資産を最大化</b></div>
-<div class="kv"><span>🎓 教育</span><b>公立／私立／大学で知性アップ</b></div>
-<div class="kv"><span>💼 仕事</span><b>就職・昇進・起業で年収アップ</b></div>
-<div class="kv"><span>💕 家族</span><b>結婚・出産・養子もOK</b></div>
-<div class="kv"><span>🏡 不動産</span><b>家族の人数に合った家を</b></div>
+<div class="kv"><span>🎯 目標</span><b>家族の幸福度と総資産を最大化</b></div>
+<div class="kv"><span>💼 仕事</span><b>就職・昇進・転職・起業・お店経営</b></div>
+<div class="kv"><span>💕 結婚</span><b>恋愛→結婚式→出産・養子</b></div>
+<div class="kv"><span>👨‍👩‍👧 子育て</span><b>子どもの進路もあなたが決める</b></div>
+<div class="kv"><span>🐶 ペット</span><b>保護した動物も家族の一員</b></div>
+<div class="kv"><span>🌳 家系図</span><b>孫の代まで広がる一族</b></div>
 </div>
 </div>
 
-<!-- ゲーム画面 -->
 <div id="gameScreen" class="hidden">
-<div class="topbar"><span id="tbAge">0歳</span><span id="tbGen">1代目</span><span class="money" id="tbMoney">¥0万</span></div>
+<div class="topbar"><span id="tbAge">20歳</span><span id="tbGen">1代目</span><span class="money" id="tbMoney">¥0万</span></div>
+<div class="card" style="padding:10px 14px">
+<div id="sceneBox"></div>
+<div style="font-weight:800;font-size:13px;margin:8px 0 2px">👨‍👩‍👧 わが家のみんな</div>
+<div class="famRow" id="famRow"></div>
+</div>
 <div class="card hero">
-<div class="avatar" id="avatar">👶</div>
+<div class="avatar" id="avatar">🧑</div>
 <div style="flex:1">
 <div class="nm" id="heroName">-</div>
 <div class="meta" id="heroMeta">-</div>
@@ -109,7 +127,6 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 <button id="tab-tree" onclick="showTab('tree')">🌳 家系図</button>
 <button id="tab-asset" onclick="showTab('asset')">🏡 資産</button>
 </div>
-
 <div id="panel-life">
 <div class="card" id="eventBox"></div>
 <button class="btn yearBtn" id="nextYearBtn" onclick="nextYear()">⏩ 1年進む</button>
@@ -118,29 +135,30 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 <div class="grid2" id="actionGrid"></div>
 </div>
 <div class="card">
-<div style="font-weight:800;margin-bottom:4px">📜 人生の記録</div>
+<div style="font-weight:800;margin-bottom:4px">📜 家族の記録</div>
 <div class="log" id="logBox"></div>
 </div>
 <button class="btn sub small" onclick="resetGame()">最初からやり直す（データ削除）</button>
 </div>
-
 <div id="panel-tree" class="hidden">
 <div class="card"><div style="font-weight:800;margin-bottom:4px">🌳 ファミリーツリー</div><div id="treeBox"></div></div>
 </div>
-
 <div id="panel-asset" class="hidden">
 <div class="card">
 <div style="font-weight:800;margin-bottom:4px">💰 総資産</div>
 <div class="kv"><span>現金</span><b id="asMoney">-</b></div>
 <div class="kv"><span>投資</span><b id="asInvest">-</b></div>
 <div class="kv"><span>不動産評価額</span><b id="asHouse">-</b></div>
+<div class="kv"><span>お店の価値</span><b id="asBiz">-</b></div>
 <div class="kv"><span>総資産</span><b id="asTotal" style="color:var(--accent)">-</b></div>
 <div style="font-weight:800;margin:12px 0 4px">📈 投資（100万円単位）</div>
 <div class="grid2">
 <button class="btn blue small" onclick="doInvest(100)">100万円 投資する</button>
 <button class="btn sub small" onclick="doInvest(-100)">100万円 引き出す</button>
 </div>
-<p class="note">投資は毎年 -10%〜+18% で変動するよ。元本割れもあるから余裕資金で。</p>
+<p class="note">投資は毎年 -10%〜+18% で変動。元本割れもあるよ。</p>
+<div style="font-weight:800;margin:12px 0 4px">🏪 お店を買う（不労所得）</div>
+<div id="bizBox"></div>
 </div>
 <div class="card">
 <div style="font-weight:800">🏡 住まい</div>
@@ -153,88 +171,100 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 
 <script>
 "use strict";
-// ===== 安全なセーブ（ファイル表示環境でも落ちない） =====
 var LS={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-var SAVE_KEY="ponpoko_family_life_v1";
-// ===== マスターデータ =====
+var SAVE_KEY="ponpoko_family_life_v2";
 var HOUSES=[
-{id:"jikka",name:"実家",cap:4,rent:0,buy:0,maint:0,desc:"親と同居。家賃ゼロだけどプライバシーは薄め"},
-{id:"one",name:"ワンルーム賃貸",cap:2,rent:72,buy:0,maint:0,desc:"一人暮らしの定番。家族が増えると手狭"},
-{id:"fam",name:"ファミリー賃貸",cap:5,rent:144,buy:0,maint:0,desc:"3LDK。子育て世帯の味方"},
-{id:"mansion",name:"分譲マンション",cap:5,rent:0,buy:3500,maint:60,desc:"駅近3LDK。資産にもなる"},
-{id:"house",name:"一軒家",cap:8,rent:0,buy:4800,maint:80,desc:"庭付き4LDK。大家族でも安心"},
-{id:"lux",name:"豪邸",cap:12,rent:0,buy:12000,maint:240,desc:"一族の繁栄の証"}
+{id:"one",name:"ワンルーム賃貸",cap:2,rent:72,buy:0,maint:0,desc:"一人暮らしのスタート地点"},
+{id:"two",name:"2LDK賃貸",cap:4,rent:120,buy:0,maint:0,desc:"カップル・小さな家族に"},
+{id:"fam",name:"ファミリー賃貸",cap:6,rent:168,buy:0,maint:0,desc:"3LDK。子育て世帯の味方"},
+{id:"mansion",name:"分譲マンション",cap:6,rent:0,buy:3500,maint:60,desc:"駅近3LDK。資産にもなる"},
+{id:"house",name:"一軒家",cap:9,rent:0,buy:4800,maint:80,desc:"庭付き4LDK。大家族でも安心"},
+{id:"lux",name:"豪邸",cap:14,rent:0,buy:12000,maint:240,desc:"一族の繁栄の証"}
 ];
 var JOBS=[
 {id:"part",name:"フリーター",salary:180,iq:0,edu:0},
 {id:"ippan",name:"一般企業 社員",salary:380,iq:30,edu:0},
+{id:"gijutsu",name:"技術職",salary:450,iq:35,edu:1},
 {id:"koumu",name:"公務員",salary:420,iq:50,edu:0},
-{id:"eng",name:"エンジニア",salary:520,iq:60,edu:0},
+{id:"eng",name:"エンジニア",salary:520,iq:60,edu:1},
 {id:"oote",name:"大手企業 社員",salary:580,iq:55,edu:2},
 {id:"law",name:"弁護士",salary:900,iq:80,edu:2},
 {id:"doc",name:"医師",salary:1100,iq:85,edu:2},
 {id:"kigyo",name:"起業家",salary:650,iq:40,edu:0}
 ];
+var BIZ=[
+{id:"cafe",name:"☕ カフェ",cost:600,income:70},
+{id:"zakka",name:"🧸 雑貨屋",cost:900,income:110},
+{id:"izakaya",name:"🍶 居酒屋",cost:1500,income:200},
+{id:"salon",name:"💇 美容室チェーン",cost:3000,income:420},
+{id:"it",name:"💻 IT会社",cost:6000,income:900}
+];
 var MALE=["ゆうと","はると","そうた","れん","あおい","ひなた","かいと","りく","そら","けんと","だいち","しゅん","たくみ","ゆうき","なおと"];
 var FEMALE=["さくら","ゆい","あおい","ひまり","めい","りん","つむぎ","ほのか","みお","かなで","ゆな","あかり","ことね","すず","ななみ"];
 var SURNAMES=["佐藤","鈴木","高橋","田中","渡辺","山本","中村","小林","加藤","吉田","山田","佐々木","山口","松本","井上"];
-// ===== 状態 =====
-var S=null, pendingGender="男";
+var S=null,pendingGender="男",pendingEdu=2,curEvent=null;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function ri(a,b){return Math.floor(rnd(a,b+1))}
 function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
 function clamp(v){return Math.max(0,Math.min(100,Math.round(v)))}
 function moneyFmt(v){return (v<0?"-¥":"¥")+Math.abs(Math.round(v)).toLocaleString()+"万"}
 function pickGender(g){pendingGender=g;document.getElementById("gM").className=g==="男"?"on":"";document.getElementById("gF").className=g==="女"?"on":""}
-function totalAssets(){if(!S)return 0;var h=HOUSES.filter(function(x){return x.id===S.house})[0];return Math.round(S.money+S.invest+(h&&h.buy?S.houseValue:0))}
-function familySize(){return 1+(S.partner&&S.married?1:0)+S.children.length}
+function pickEdu(e){pendingEdu=e;[0,1,2].forEach(function(i){document.getElementById("e"+i).className=i===e?"on":""})}
 function curHouse(){return HOUSES.filter(function(x){return x.id===S.house})[0]}
-
-function newLife(name,gender,inherited){
-var surname=pick(SURNAMES);
-var father={name:pick(MALE),role:"父",job:pick(JOBS.slice(1,6)).name,age:ri(28,38),dead:false,gen:S?S.gen:1};
-var mother={name:pick(FEMALE),role:"母",job:pick(["看護師","事務職","教師","パート","専業主婦"]),age:father.age-ri(0,4),dead:false,gen:S?S.gen:1};
-var st={
-gen:S?S.gen:1, surname:surname, name:name, gender:gender, age:0, year:2026+(S?S.gen*28:0),
-health:ri(65,95), happy:ri(60,90), iq:ri(35,65), looks:ri(30,90),
-money:inherited||ri(5,15), invest:0,
-edu:0, school:"", student:false, uni:false,
-job:null, jobLevel:1, jobYears:0,
-partner:null, married:false, affection:0,
-children:[], house:"jikka", houseValue:0,
-actionUsed:false, dead:false, lifespan:ri(72,92),
-family:[], log:[], flags:{}, peakAssets:0
-};
-st.family.push({name:father.name,role:"父",job:father.job,age:father.age,dead:false,gen:st.gen,icon:"👨"});
-st.family.push({name:mother.name,role:"母",job:mother.job,age:mother.age,dead:false,gen:st.gen,icon:"👩"});
-if(S&&S.family){S.family.forEach(function(m){st.family.push(m)})}
-return st;
+function bizValue(){return S.biz.reduce(function(t,id){var b=BIZ.filter(function(x){return x.id===id})[0];return t+(b?b.cost:0)},0)}
+function totalAssets(){if(!S)return 0;var h=curHouse();return Math.round(S.money+S.invest+(h.buy?S.houseValue:0)+bizValue())}
+function homeMembers(){return 1+(S.married&&S.partner?1:0)+S.children.filter(function(c){return!c.out}).length+S.pets.length}
+function familyHappy(){
+var vals=[S.happy];
+if(S.partner)vals.push(S.partner.happy);
+S.children.forEach(function(c){vals.push(c.happy)});
+return Math.round(vals.reduce(function(a,b){return a+b},0)/vals.length);
+}
+function newChild(name,gender,age,adopted){
+return {name:name,gender:gender,age:age||0,iq:ri(35,75),looks:ri(30,95),happy:ri(60,90),job:null,partner:null,kids:[],out:false,adopted:!!adopted,flags:{}};
 }
 function startGame(){
 var name=document.getElementById("nameInput").value.trim()||pick(pendingGender==="男"?MALE:FEMALE);
-S=newLife(name,pendingGender,0);
-addLog(0,S.surname+" "+S.name+"、誕生！ "+S.gen+"代目の一族の物語が始まった。");
-setEvent({title:"👶 誕生",desc:S.surname+"家に"+(S.gender==="男"?"男":"女")+"の子「"+S.name+"」が生まれた。すくすく育ちますように。",choices:[{label:"元気に育て！",sub:"そのまま1年目へ",fx:{happy:3}}]});
+S={gen:1,surname:pick(SURNAMES),name:name,gender:pendingGender,age:20,year:2046,
+health:ri(70,95),happy:ri(60,85),iq:pendingEdu===2?ri(55,80):pendingEdu===1?ri(45,65):ri(35,55),looks:ri(30,90),
+money:ri(30,80),invest:0,edu:pendingEdu,job:null,jobLevel:1,jobYears:0,
+partner:null,married:false,affection:0,children:[],pets:[],biz:[],
+house:"one",houseValue:0,actionUsed:false,dead:false,lifespan:ri(74,94),
+family:[],log:[],flags:{},peakAssets:0,queue:[]};
+S.family.push({name:pick(MALE),role:"父",job:pick(JOBS.slice(1,6)).name,age:52,dead:false,gen:1,icon:"👨"});
+S.family.push({name:pick(FEMALE),role:"母",job:pick(["看護師","事務職","教師","パート","専業主婦"]),age:50,dead:false,gen:1,icon:"👩"});
+addLog(20,S.surname+" "+S.name+"（20歳）、実家を出て一人暮らし開始。就職活動が始まった！");
+queueEvent(jobOfferEvent(true));
 enterGame();
+}
+function jobOfferEvent(first){
+var ok=JOBS.filter(function(j){return j.id!=="kigyo"&&S.iq>=j.iq&&S.edu>=j.edu});
+if(!ok.length)ok=[JOBS[0],JOBS[1]];
+var offers=[];var pool=ok.slice();
+while(offers.length<Math.min(3,pool.length)){var j=pool.splice(Math.floor(Math.random()*pool.length),1)[0];offers.push(j)}
+return {who:"あなた",title:"💼 就職先を選ぼう",desc:(first?"20歳、人生初の就職。":"転職先の候補が見つかった。")+"どの会社を受ける？（知性と学歴で受けられる会社が変わる）",
+choices:offers.map(function(j){return {label:j.name,sub:"初年度 年収"+j.salary+"万円",fx:{happy:3},special:function(){S.job={id:j.id,name:j.name,salary:j.salary};S.jobLevel=1;S.jobYears=0;return j.name+"に内定・入社！ 年収"+j.salary+"万円"}}})};
 }
 function continueGame(){var raw=LS.get(SAVE_KEY);if(!raw)return;S=JSON.parse(raw);enterGame()}
 function enterGame(){
 document.getElementById("startScreen").classList.add("hidden");
 document.getElementById("gameScreen").classList.remove("hidden");
-if(!S.pendingEvent){setEvent(flavorEvent())}
+if(!curEvent){
+if(S.flags.evPending)curEvent=randomEvent();
+else if(S.queue&&S.queue.length){curEvent=S.queue.shift();S.flags.evPending=true}
+else curEvent=flavorEvent();
+}
 render();
 }
 function save(){if(S)LS.set(SAVE_KEY,JSON.stringify(S))}
 function resetGame(){if(confirm("セーブデータを消して最初からにしますか？")){LS.del(SAVE_KEY);location.reload()}}
-function addLog(age,txt){S.log.unshift({age:age,txt:txt});if(S.log.length>120)S.log.pop()}
-// ===== イベント =====
-var curEvent=null;
-function setEvent(ev){curEvent=ev;S.pendingEvent=true}
-function flavorEvent(){return {title:"🌸 穏やかな1年",desc:"特に大きな出来事はなかった。平凡だけど、こういう年も悪くない。",choices:[{label:"のんびり過ごす",sub:"幸福+3",fx:{happy:3}},{label:"自分磨きに使う",sub:"知性+2・外見+2",fx:{iq:2,looks:2}}]}}
+function addLog(age,txt){S.log.unshift({age:age,txt:txt});if(S.log.length>140)S.log.pop()}
+function queueEvent(ev){S.queue.push(ev)}
+function flavorEvent(){return {who:"家族",title:"🌸 穏やかな1年",desc:"特に大きな出来事はなかった。こういう年も悪くない。",choices:[{label:"家族でのんびり",sub:"みんな幸福+3",fx:{happy:3},special:function(){allHappy(3);return "家族みんな幸福+3"}},{label:"自分磨き",sub:"知性+2・外見+2",fx:{iq:2,looks:2}}]}}
+function allHappy(v){S.happy=clamp(S.happy+v);if(S.partner)S.partner.happy=clamp(S.partner.happy+v);S.children.forEach(function(c){c.happy=clamp(c.happy+v)})}
 function applyFx(fx){
 if(!fx)return "";
 var parts=[];
-function d(key,label,v){if(v){S[key==="money"?"money":key]+=0}}
 if(fx.health){S.health=clamp(S.health+fx.health);parts.push("健康"+(fx.health>0?"+":"")+fx.health)}
 if(fx.happy){S.happy=clamp(S.happy+fx.happy);parts.push("幸福"+(fx.happy>0?"+":"")+fx.happy)}
 if(fx.iq){S.iq=clamp(S.iq+fx.iq);parts.push("知性"+(fx.iq>0?"+":"")+fx.iq)}
@@ -245,201 +275,214 @@ return parts.join(" / ");
 function choose(i){
 var c=curEvent.choices[i];if(!c)return;
 var res="";
-if(c.special){res=c.special()||""}
+if(c.special)res=c.special()||"";
 var fxres=applyFx(c.fx);if(fxres)res+=(res?" ":"")+fxres;
-addLog(S.age,""+c.label+(res?" → "+res:""));
-S.pendingEvent=false;curEvent=flavorEvent();
+addLog(S.age,"["+curEvent.title+"] "+c.label+(res?" → "+res:""));
+if(S.queue.length){curEvent=S.queue.shift();S.flags.evPending=true}
+else{curEvent=flavorEvent();S.flags.evPending=false}
 save();render();
-}
-// ランダムイベントプール
-function randomEvent(){
-var a=S.age, pool=[];
-function E(t,d,ch){pool.push({title:t,desc:d,choices:ch})}
-if(a>=1&&a<=5){
-E("🧸 公園デビュー","公園で同い年の子と仲良くなった",[{label:"毎日遊ぶ",sub:"幸福+5",fx:{happy:5}},{label:"お絵かきに夢中",sub:"知性+4",fx:{iq:4}}]);
-E("🤒 初めての高熱","夜中に熱が出て病院へ。家族みんな心配した",[{label:"しっかり休む",sub:"健康+3・幸福-2",fx:{health:3,happy:-2}},{label:"すぐ元気アピール",sub:"健康-4・幸福+3",fx:{health:-4,happy:3}}]);
-}
-if(a>=6&&a<=12){
-E("⚽ 放課後の誘い","友達がサッカーに誘ってくれた",[{label:"参加する",sub:"健康+5・幸福+4",fx:{health:5,happy:4}},{label:"家で読書",sub:"知性+5",fx:{iq:5}}]);
-E("🎹 習い事どうする？","親が習い事をすすめてきた",[{label:"ピアノを習う",sub:"知性+6・お金-10万",fx:{iq:6,money:-10}},{label:"水泳を習う",sub:"健康+6・お金-10万",fx:{health:6,money:-10}},{label:"習わない",sub:"幸福+3",fx:{happy:3}}]);
-E("📝 テストで満点","算数のテストでクラス唯一の満点！",[{label:"この調子で頑張る",sub:"知性+4・幸福+3",fx:{iq:4,happy:3}},{label:"浮かれて遊ぶ",sub:"幸福+6・知性-1",fx:{happy:6,iq:-1}}]);
-}
-if(a>=13&&a<=15){
-E("🏀 部活選び","中学の部活、本気で打ち込むなら…",[{label:"運動部に入る",sub:"健康+7・外見+3",fx:{health:7,looks:3}},{label:"文化部に入る",sub:"知性+7",fx:{iq:7}},{label:"帰宅部",sub:"幸福+4",fx:{happy:4}}]);
-E("📱 スマホデビュー","ついに自分のスマホを持てることに",[{label:"SNSを楽しむ",sub:"幸福+5・知性-2",fx:{happy:5,iq:-2}},{label:"勉強アプリ中心",sub:"知性+5",fx:{iq:5}}]);
-}
-if(a>=16&&a<=18){
-E("💌 告白された","同級生から告白された。ドキドキする…",[{label:"付き合ってみる",sub:"幸福+8",fx:{happy:8}},{label:"勉強に集中",sub:"知性+5・幸福-2",fx:{iq:5,happy:-2}}]);
-E("🧑‍🍳 アルバイトの誘い","先輩がバイト先を紹介してくれた",[{label:"バイトを始める",sub:"お金+25万・知性-2",fx:{money:25,iq:-2}},{label:"勉強優先",sub:"知性+5",fx:{iq:5}}]);
-}
-if(a>=19){
-E("🍻 飲み会の誘い","仲間との飲み会。今月は出費がかさみそう",[{label:"参加する",sub:"幸福+6・お金-8万・健康-2",fx:{happy:6,money:-8,health:-2}},{label:"断って節約",sub:"お金+5万・幸福-3",fx:{money:5,happy:-3}}]);
-E("💪 ジムのチラシ","近所にジムがオープンした",[{label:"入会する",sub:"健康+6・外見+4・お金-12万",fx:{health:6,looks:4,money:-12}},{label:"自宅で筋トレ",sub:"健康+3",fx:{health:3}}]);
-E("📈 副業の話","同僚が副業で稼いでいるらしい",[{label:"挑戦してみる",sub:"成功すればお金+40万",fx:{},special:function(){if(Math.random()<0.5){S.money+=40;return "副業成功！ お金+40万"}S.happy=clamp(S.happy-4);return "副業は不発… 幸福-4"}},{label:"本業に集中",sub:"知性+3",fx:{iq:3}}]);
-E("🚗 車の誘惑","かっこいい車が目に入った",[{label:"思い切って買う",sub:"幸福+10・お金-180万",fx:{happy:10,money:-180}},{label:"我慢する",sub:"幸福-2",fx:{happy:-2}}]);
-E("🎁 親孝行のチャンス","親の誕生日が近い",[{label:"旅行をプレゼント",sub:"幸福+7・お金-30万",fx:{happy:7,money:-30}},{label:"手紙を書く",sub:"幸福+3",fx:{happy:3}}]);
-}
-if(a>=30){E("🩺 健康診断の結果","軽い異常が見つかった。生活を見直す時期かも",[{label:"生活改善する",sub:"健康+7・お金-15万",fx:{health:7,money:-15}},{label:"気にしない",sub:"健康-6",fx:{health:-6}}])}
-if(a>=50){E("👴 昔の友人と再会","同窓会で旧友と再会した",[{label:"昔話に花を咲かせる",sub:"幸福+8",fx:{happy:8}},{label:"早めに帰る",sub:"健康+2",fx:{health:2}}])}
-if(!S.partner&&a>=20&&a<=45){E("💘 運命の出会い？","知人の紹介で素敵な人と会うことになった",[{label:"会ってみる",sub:"恋人ができるかも",fx:{},special:meetPartner},{label:"今はいい",sub:"変化なし",fx:{}}])}
-if(S.partner&&!S.married){E("🎡 パートナーと休日デート","休日に二人で出かけた。距離が縮まった気がする",[{label:"楽しく過ごす",sub:"好感度+12・お金-8万",fx:{money:-8},special:function(){S.affection=Math.min(100,S.affection+12);return "好感度"+S.affection}},{label:"家でまったり",sub:"好感度+5",fx:{},special:function(){S.affection=Math.min(100,S.affection+5);return "好感度"+S.affection}}])}
-if(S.married&&a>=24&&a<=42&&S.children.length<4){E("👶 家族計画の話し合い","パートナーと子どもの話になった",[{label:"子どもを授かる",sub:"家族が増える・お金-30万",fx:{money:-30,happy:8},special:function(){var g=S.children.length%2?"女":"男";var nm=pick(g==="男"?MALE:FEMALE);S.children.push({name:nm,gender:g,age:0,iq:ri(35,75),looks:ri(30,95)});return nm+"が生まれた！"}},{label:"今は二人の時間を大切に",sub:"幸福+4",fx:{happy:4}}])}
-if(S.job){E("📊 プロジェクトの山場","大きな仕事を任された。ここが踏ん張りどころ",[{label:"全力で取り組む",sub:"昇進に近づく・健康-3",fx:{health:-3},special:function(){S.flags.hustle=(S.flags.hustle||0)+1;return "評価アップ！"}},{label:"ほどほどに",sub:"幸福+2",fx:{happy:2}}])}
-if(!pool.length)return flavorEvent();
-return pick(pool);
 }
 function meetPartner(){
 var g=S.gender==="男"?"女":"男";
-var p={name:pick(g==="男"?MALE:FEMALE),age:S.age+ri(-3,3),looks:ri(35,95),job:pick(JOBS.slice(1,7)).name,icon:g==="男"?"👨":"👩"};
+var p={name:pick(g==="男"?MALE:FEMALE),age:S.age+ri(-3,3),looks:ri(35,95),happy:ri(55,90),job:pick(JOBS.slice(1,7)).name,icon:g==="男"?"👨":"👩"};
 S.partner=p;S.affection=ri(35,55);
 return p.name+"さんと出会った！（"+p.job+"）";
 }
-// 節目イベント
-function milestoneEvent(){
-var a=S.age;
-if(a===6)return {title:"🎒 小学校入学",desc:"公立か私立か、最初の大きな選択。",choices:[
-{label:"公立小学校",sub:"知性+4・幸福+3",fx:{iq:4,happy:3},special:function(){S.school="公立小"}},
-{label:"私立小学校",sub:"知性+10・お金-40万（親の貯金から）",fx:{iq:10,money:-40},special:function(){S.school="私立小"}}]};
-if(a===12)return {title:"🏫 中学校進学",desc:"受験するか、地元の中学か。",choices:[
-{label:"公立中学",sub:"知性+4・健康+2",fx:{iq:4,health:2},special:function(){S.school="公立中"}},
-{label:"私立中学受験",sub:"知性+12・お金-60万・幸福-3",fx:{iq:12,money:-60,happy:-3},special:function(){S.school="私立中"}}]};
-if(a===15)return {title:"📚 高校進学",desc:"進路で人生が少しずつ分かれていく。",choices:[
-{label:"普通科高校",sub:"知性+5",fx:{iq:5},special:function(){S.school="普通科"}},
-{label:"進学校に挑戦",sub:"知性65以上で合格しやすい",fx:{},special:function(){if(S.iq>=55||Math.random()<0.4){S.iq=clamp(S.iq+11);S.school="進学校";return "進学校に合格！ 知性+11"}S.happy=clamp(S.happy-6);S.school="普通科";return "不合格…普通科へ。幸福-6"}},
-{label:"商業・工業高校",sub:"知性+3・就職に強くなる",fx:{iq:3},special:function(){S.school="実業高校";S.flags.shugyo=true}}]};
-if(a===18)return {title:"🎓 18歳・進路選択",desc:"大学へ行くか、働くか。人生の分岐点。",choices:[
-{label:"大学進学",sub:"4年間・学費は年110万、知性が大きく伸びる",fx:{},special:function(){S.uni=true;S.student=true;S.edu=2;return "大学生になった！"}},
-{label:"専門学校",sub:"2年間・学費は年80万",fx:{},special:function(){S.student=true;S.edu=1;S.flags.senmon=true;return "専門学生になった！"}},
-{label:"就職する",sub:"すぐに働き始める",fx:{},special:function(){return jobHunt(true)}}]};
-if(a===20&&S.flags.senmon)return {title:"🎓 専門学校卒業",desc:"いよいよ社会人デビュー。",choices:[{label:"就職活動する",sub:"仕事を探す",fx:{},special:function(){return jobHunt(true)}}]};
-if(a===22&&S.uni)return {title:"🎓 大学卒業",desc:"4年間で知性+"+(S.flags.uniIq||0)+"成長した。社会へ出る時。",choices:[{label:"就職活動する",sub:"学歴を活かせる仕事も",fx:{},special:function(){S.student=false;return jobHunt(true)}}]};
-if(a===65&&S.job)return {title:"🌇 定年退職",desc:"長年の仕事に区切り。退職金が入った。",choices:[{label:"ゆっくり余生を楽しむ",sub:"お金+800万・幸福+8",fx:{money:800,happy:8},special:function(){S.job=null;S.flags.retired=true}}]};
+function haveBaby(){
+var g=Math.random()<0.5?"男":"女";var nm=pick(g==="男"?MALE:FEMALE);
+var c=newChild(nm,g,0,false);S.children.push(c);return c;
+}
+// ===== 子どもの節目イベント（親として決断する） =====
+function childMilestone(c){
+if(c.age===6)return {who:c.name,title:"🎒 "+c.name+"の小学校",desc:c.name+"（6歳）の進学先を親として決めよう。",choices:[
+{label:"公立小学校",sub:c.name+" 知性+4・幸福+3",fx:{},special:function(){c.iq=clamp(c.iq+4);c.happy=clamp(c.happy+3);return c.name+"は公立小へ"}},
+{label:"私立小学校",sub:"お金-40万／"+c.name+" 知性+10",fx:{money:-40},special:function(){c.iq=clamp(c.iq+10);return c.name+"は私立小へ"}}]};
+if(c.age===12)return {who:c.name,title:"🏫 "+c.name+"の中学進学",desc:c.name+"（12歳）。受験させるかどうかは親の決断。",choices:[
+{label:"公立中学",sub:c.name+" 知性+4",fx:{},special:function(){c.iq=clamp(c.iq+4);return c.name+"は公立中へ"}},
+{label:"私立中学受験",sub:"お金-60万／"+c.name+" 知性+12・幸福-3",fx:{money:-60},special:function(){c.iq=clamp(c.iq+12);c.happy=clamp(c.happy-3);return c.name+"は私立中へ"}}]};
+if(c.age===15)return {who:c.name,title:"📚 "+c.name+"の高校進学",desc:c.name+"（15歳）の進路。",choices:[
+{label:"普通科高校",sub:c.name+" 知性+5",fx:{},special:function(){c.iq=clamp(c.iq+5);return c.name+"は普通科へ"}},
+{label:"進学校に挑戦",sub:c.name+" 知性が高いと合格",fx:{},special:function(){if(c.iq>=55||Math.random()<0.4){c.iq=clamp(c.iq+11);return c.name+" 進学校に合格！ 知性+11"}c.happy=clamp(c.happy-6);return c.name+"は不合格… 幸福-6"}},
+{label:"実業高校",sub:c.name+" 知性+3・就職に強い",fx:{},special:function(){c.iq=clamp(c.iq+3);c.flags.shugyo=true;return c.name+"は実業高校へ"}}]};
+if(c.age===18)return {who:c.name,title:"🎓 "+c.name+"（18歳）の進路",desc:"大学か、就職か。親として背中を押そう。学費は親持ちだ。",choices:[
+{label:"大学進学（学費 年110万×4年）",sub:c.name+" 知性が大きく伸びる",fx:{},special:function(){c.flags.uni=true;c.flags.uniYears=0;return c.name+"は大学生に"}},
+{label:"専門学校（学費 年80万×2年）",sub:c.name+" 知性+6",fx:{},special:function(){c.flags.senmon=true;c.flags.senYears=0;c.iq=clamp(c.iq+6);return c.name+"は専門学生に"}},
+{label:"就職させる",sub:"すぐに働き始める",fx:{},special:function(){assignChildJob(c);return c.name+"は"+c.job+"に就職"}}]};
+if(c.age===22&&!c.out&&!c.job&&!c.flags.uni)return null;
+if(c.age===20&&c.flags.senmon&&!c.job)return {who:c.name,title:"🎓 "+c.name+" 専門学校卒業",desc:"就職の時が来た。",choices:[{label:"就職させる",sub:"仕事に就く",fx:{},special:function(){assignChildJob(c);return c.name+"は"+c.job+"に就職"}}]};
+if(c.age===22&&c.flags.uni&&!c.job)return {who:c.name,title:"🎓 "+c.name+" 大学卒業",desc:"4年間学んだ。就職の時。",choices:[{label:"就職させる",sub:"学歴を活かした仕事も",fx:{},special:function(){c.iq=clamp(c.iq+10);assignChildJob(c,true);return c.name+"は"+c.job+"に就職（知性+10）"}}]};
+if((c.age===23||c.age===25)&&c.job&&!c.out)return {who:c.name,title:"🏠 "+c.name+"の独立",desc:c.name+"（"+c.age+"歳）が「一人暮らししたい」と言い出した。",choices:[
+{label:"応援して送り出す",sub:"独立して家系図に残る",fx:{happy:3},special:function(){c.out=true;S.family.push({name:c.name,role:"子ども（独立）",job:c.job,age:c.age,dead:false,gen:S.gen+1,icon:c.gender==="男"?"👨":"👩"});return c.name+"が独立した！"}},
+{label:"もう少し家にいなさい",sub:c.name+" 幸福-5",fx:{},special:function(){c.happy=clamp(c.happy-5);return c.name+"は不満そう"}}]};
 return null;
 }
-function jobHunt(fromEvent){
-var ok=JOBS.filter(function(j){return j.id!=="kigyo"&&S.iq>=j.iq&&(j.edu===0||S.edu>=j.edu||(j.edu===2&&S.edu>=2))});
-if(S.flags.shugyo)ok.push({id:"gijutsu",name:"技術職",salary:450,iq:0,edu:0});
+function assignChildJob(c,uni){
+var ok=JOBS.filter(function(j){return j.id!=="kigyo"&&c.iq>=j.iq&&(j.edu===0||(uni&&j.edu<=2)||(c.flags.senmon&&j.edu<=1)||(c.flags.shugyo&&j.id==="gijutsu"))});
 if(!ok.length)ok=[JOBS[0]];
-var best=ok[ok.length-1];
-// 一番条件の良い仕事 + ランダムでもう1つ
-var alt=pick(ok);
-var chosen=Math.random()<0.6?best:alt;
-S.job={id:chosen.id,name:chosen.name,salary:chosen.salary};S.jobLevel=1;S.jobYears=0;
-return chosen.name+" に就職！ 年収"+chosen.salary+"万円";
+c.job=pick(ok).name;c.salary=ok.filter(function(j){return j.name===c.job})[0].salary;
+}
+// ===== ランダムイベント =====
+function randomEvent(){
+var a=S.age,pool=[];
+function E(who,t,d,ch){pool.push({who:who,title:t,desc:d,choices:ch})}
+E("あなた","🍻 同僚と飲み会","仕事仲間との飲み会。今月は出費がかさみそう",[{label:"参加する",sub:"幸福+6・お金-8万・健康-2",fx:{happy:6,money:-8,health:-2}},{label:"断って節約",sub:"お金+5万・幸福-3",fx:{money:5,happy:-3}}]);
+E("あなた","💪 ジムのチラシ","近所にジムがオープンした",[{label:"入会する",sub:"健康+6・外見+4・お金-12万",fx:{health:6,looks:4,money:-12}},{label:"自宅で筋トレ",sub:"健康+3",fx:{health:3}}]);
+E("あなた","📈 副業の話","同僚が副業で稼いでいるらしい",[{label:"挑戦する",sub:"成功すれば+40万",fx:{},special:function(){if(Math.random()<0.5){S.money+=40;return "副業成功！ お金+40万"}S.happy=clamp(S.happy-4);return "副業は不発… 幸福-4"}},{label:"本業に集中",sub:"知性+3",fx:{iq:3}}]);
+E("あなた","🚗 車の誘惑","かっこいい車が目に入った",[{label:"思い切って買う",sub:"幸福+10・お金-180万",fx:{happy:10,money:-180}},{label:"我慢する",sub:"幸福-2",fx:{happy:-2}}]);
+E("あなた","🍀 ラッキーイベント！","臨時ボーナスの知らせが届いた！",[{label:"受け取る",sub:"お金+50万",fx:{money:50,happy:4}},{label:"家族で使う",sub:"お金+20万・家族みんな幸福+5",fx:{money:20},special:function(){allHappy(5);return "家族みんな幸福+5"}}]);
+E("あなた","🎁 宝くじ売り場","夢を買うかどうか",[{label:"買ってみる（10万）",sub:"当たれば大きい",fx:{money:-10},special:function(){if(Math.random()<0.12){S.money+=300;return "🎉 なんと300万円当選！"}return "ハズレ…"}},{label:"買わない",sub:"変化なし",fx:{}}]);
+if(S.job)E("あなた","📊 プロジェクトの山場","大きな仕事を任された",[{label:"全力で取り組む",sub:"昇進に近づく・健康-3",fx:{health:-3},special:function(){S.flags.hustle=(S.flags.hustle||0)+1;return "評価アップ！"}},{label:"ほどほどに",sub:"幸福+2",fx:{happy:2}}]);
+if(S.job)E("あなた","⚠ 人事の噂","会社でリストラの噂が流れている…",[{label:"上司にアピール",sub:"知性+2・残業で乗り切る",fx:{iq:2,health:-2},special:function(){S.flags.hustle=(S.flags.hustle||0)+1;return "危機を回避した"}},{label:"転職を考える",sub:"転職先を探す",fx:{},special:function(){queueEvent(jobOfferEvent(false));return "転職活動を始めた（来年、候補が出る）"}}]);
+if(a>=30)E("あなた","🩺 健康診断の結果","軽い異常が見つかった",[{label:"生活改善する",sub:"健康+7・お金-15万",fx:{health:7,money:-15}},{label:"気にしない",sub:"健康-6",fx:{health:-6}}]);
+if(a>=45)E("あなた","👴 親の介護の話","親が高齢になってきた。実家が心配だ",[{label:"仕送りする",sub:"お金-40万・幸福+4",fx:{money:-40,happy:4}},{label:"電話だけにする",sub:"幸福-3",fx:{happy:-3}}]);
+if(!S.partner&&a>=20&&a<=45)E("あなた","💘 運命の出会い？","知人の紹介で素敵な人と会うことになった",[{label:"会ってみる",sub:"恋人ができるかも",fx:{},special:meetPartner},{label:"今はいい",sub:"変化なし",fx:{}}]);
+if(S.partner&&!S.married)E("パートナー","🎡 休日デート","二人で出かけた。距離が縮まった気がする",[{label:"楽しく過ごす",sub:"好感度+12・お金-8万",fx:{money:-8},special:function(){S.affection=Math.min(100,S.affection+12);return "好感度"+S.affection}},{label:"家でまったり",sub:"好感度+5",fx:{},special:function(){S.affection=Math.min(100,S.affection+5);return "好感度"+S.affection}}]);
+if(S.partner&&!S.married&&S.affection>=50)E("パートナー","💍 結婚の話",S.partner.name+"さんとの将来を考える時期かも",[{label:"プロポーズする",sub:"好感度が高いほど成功",fx:{},special:doPropose},{label:"まだ待つ",sub:"好感度+3",fx:{},special:function(){S.affection=Math.min(100,S.affection+3);return "好感度"+S.affection}}]);
+if(S.married&&a>=22&&a<=44&&S.children.length<5)E("家族","👶 家族計画の話し合い","パートナーと子どもの話になった",[{label:"子どもを授かる",sub:"家族が増える・お金-30万",fx:{money:-30,happy:8},special:function(){var c=haveBaby();return c.name+"が生まれた！"}},{label:"今は二人の時間を大切に",sub:"幸福+4",fx:{happy:4}}]);
+if(!S.pets.length)E("家族","🐶 捨て犬との出会い","公園で震えている子犬を見つけた…",[{label:"保護して家族に迎える",sub:"ペットが増える・幸福+8",fx:{happy:8},special:function(){S.pets.push({type:"犬",name:"ポチ",age:0,life:ri(12,16)});allHappy(4);return "ポチが家族になった！"}},{label:"保護団体に連絡",sub:"幸福+2",fx:{happy:2}}]);
+if(!S.pets.length)E("家族","🐱 路地の子猫","ミャーと鳴く子猫がついてきた",[{label:"家族に迎える",sub:"ペットが増える・幸福+8",fx:{happy:8},special:function(){S.pets.push({type:"猫",name:"タマ",age:0,life:ri(13,18)});allHappy(4);return "タマが家族になった！"}},{label:"見守るだけ",sub:"変化なし",fx:{}}]);
+var kids=S.children.filter(function(c){return!c.out});
+if(kids.length){
+var c=pick(kids);
+if(c.age>=3&&c.age<=10)E(c.name,"🧸 "+c.name+"のおねだり",c.name+"がゲーム機を欲しがっている",[{label:"買ってあげる",sub:"お金-6万／"+c.name+" 幸福+10",fx:{money:-6},special:function(){c.happy=clamp(c.happy+10);return c.name+" 大喜び"}},{label:"誕生日まで我慢",sub:c.name+" 幸福-4",fx:{},special:function(){c.happy=clamp(c.happy-4);return c.name+"はしょんぼり"}}]);
+if(c.age>=11&&c.age<=17)E(c.name,"📱 "+c.name+"の反抗期？",c.name+"が最近そっけない。親としてどうする？",[{label:"じっくり話を聞く",sub:c.name+" 幸福+7・知性+2",fx:{happy:2},special:function(){c.happy=clamp(c.happy+7);c.iq=clamp(c.iq+2);return c.name+"と分かり合えた"}},{label:"厳しく叱る",sub:c.name+" 幸福-6・知性+3",fx:{},special:function(){c.happy=clamp(c.happy-6);c.iq=clamp(c.iq+3);return c.name+"は反発した"}}]);
+if(c.age>=4&&c.age<=15)E(c.name,"🎹 "+c.name+"の習い事",c.name+"が習い事を始めたいと言い出した",[{label:"習わせる",sub:"お金-15万／"+c.name+" 知性+6",fx:{money:-15},special:function(){c.iq=clamp(c.iq+6);return c.name+"の才能が伸びた"}},{label:"今は様子見",sub:"変化なし",fx:{}}]);
+}
+var outKids=S.children.filter(function(c){return c.out});
+if(outKids.length&&Math.random()<0.6){
+var oc=pick(outKids);
+E(oc.name,"👶 孫の知らせ",oc.name+"から連絡。「子どもが生まれたよ！」",[{label:"お祝いを渡す",sub:"お金-20万・幸福+8／家系図に孫が追加",fx:{money:-20,happy:8},special:function(){var g=Math.random()<0.5?"男":"女";var nm=pick(g==="男"?MALE:FEMALE);oc.kids.push(nm);return "孫の"+nm+"が家系図に加わった！"}},{label:"電話で喜ぶ",sub:"幸福+4",fx:{happy:4}}]);
+}
+return pick(pool);
+}
+function doPropose(){
+if(S.affection>=65){
+S.married=true;
+return weddingChoice();
+}
+S.affection=Math.max(0,S.affection-10);return "プロポーズは早かったみたい…好感度-10";
+}
+function weddingChoice(){
+queueEvent({who:"パートナー",title:"💒 結婚式どうする？",desc:S.partner.name+"さんがプロポーズを受けてくれた！ 式の規模を選ぼう。",choices:[
+{label:"豪華な結婚式",sub:"お金-300万・家族みんな幸福+12",fx:{money:-300},special:function(){allHappy(12);S.family.push({name:S.partner.name,role:"配偶者",job:S.partner.job,age:S.partner.age,dead:false,gen:S.gen,icon:S.partner.icon});return "盛大な式になった！"}},
+{label:"ささやかな式",sub:"お金-80万・家族みんな幸福+8",fx:{money:-80},special:function(){allHappy(8);S.family.push({name:S.partner.name,role:"配偶者",job:S.partner.job,age:S.partner.age,dead:false,gen:S.gen,icon:S.partner.icon});return "温かい式になった"}},
+{label:"入籍だけ",sub:"お金0・幸福+4",fx:{},special:function(){allHappy(4);S.family.push({name:S.partner.name,role:"配偶者",job:S.partner.job,age:S.partner.age,dead:false,gen:S.gen,icon:S.partner.icon});return "静かに夫婦になった"}}]});
+return "💍 プロポーズ成功！ 結婚が決まった";
 }
 // ===== 1年進む =====
 function nextYear(){
-if(S.pendingEvent||S.dead)return;
+if(S.dead)return;
+if(S.flags.evPending)return;
 S.age++;S.year++;S.actionUsed=false;
 var notes=[];
-// 収入と支出
+// 収入
 if(S.job){
 var inc=S.job.salary;
-if(S.job.id==="kigyo"){inc=Math.round(S.job.salary*rnd(0.5,1.4));notes.push("事業収入は変動して"+inc+"万")}
+if(S.job.id==="kigyo")inc=Math.round(S.job.salary*rnd(0.5,1.4));
 S.money+=inc;S.jobYears++;
-// 昇進
 if(S.jobLevel<6&&S.jobYears>=3&&Math.random()<0.22+(S.iq-50)/300+(S.flags.hustle||0)*0.08){
 S.jobLevel++;S.job.salary=Math.round(S.job.salary*1.12);S.flags.hustle=0;
-notes.push("🎉 昇進！ 年収が"+S.job.salary+"万にアップ");
-addLog(S.age,"昇進した（Lv."+S.jobLevel+"）。年収"+S.job.salary+"万円");
+notes.push("🎉 昇進！ 年収"+S.job.salary+"万");addLog(S.age,"昇進した（Lv."+S.jobLevel+"）。年収"+S.job.salary+"万円");
+}
+if(S.job.id!=="kigyo"&&Math.random()<0.03&&S.jobLevel<=2){queueEvent({who:"あなた",title:"😱 クビの危機！",desc:"業績悪化で解雇候補に名前が…",choices:[
+{label:"必死に頑張る",sub:"健康-6・残れるかも",fx:{health:-6},special:function(){if(Math.random()<0.6)return "何とか残れた…";S.job=null;queueEvent(jobOfferEvent(false));return "解雇された…転職活動へ";}},
+{label:"潔く辞めて転職",sub:"転職先を探す",fx:{happy:-4},special:function(){S.job=null;queueEvent(jobOfferEvent(false));return "退職した。転職活動へ"}}]});
 }
 }
-if(S.student){
-var fee=S.uni?110:80;S.money-=fee;notes.push("学費-"+fee+"万");
-if(S.uni){var g=ri(3,6);S.iq=clamp(S.iq+g);S.flags.uniIq=(S.flags.uniIq||0)+g}
-else S.iq=clamp(S.iq+2);
-}
-if(S.age>=18&&!S.student){
-var living=100+S.children.length*45+(S.job?Math.round(S.job.salary*0.30):0);
+if(S.partner&&S.married)S.money+=ri(150,350); // パートナーの収入（家計へ一部）
+S.biz.forEach(function(id){var b=BIZ.filter(function(x){return x.id===id})[0];if(b){var inc2=Math.round(b.income*rnd(0.7,1.3));S.money+=inc2;notes.push(b.name+"の利益 +"+inc2+"万")}});
+// 子どもの収入（同居の社会人）は家計に少し
+S.children.forEach(function(c){if(!c.out&&c.job)S.money+=40});
+// 支出
+var living=100+S.children.filter(function(c){return!c.out}).length*45+(S.job?Math.round(S.job.salary*0.28):0);
+var h=curHouse();living+=h.rent+h.maint;
+S.children.forEach(function(c){
+if(c.flags.uni){living+=110;c.flags.uniYears++;c.iq=clamp(c.iq+ri(3,5))}
+if(c.flags.senmon){living+=80;c.flags.senYears++}
+});
+living+=S.pets.length*12;
 S.money-=living;
-var h=curHouse();
-if(h.rent)S.money-=h.rent;
-if(h.buy)S.money-=h.maint;
-if(S.money<-300){S.happy=clamp(S.happy-8);S.health=clamp(S.health-3);notes.push("⚠ お金がピンチ…借金生活でストレス")}
-}
-if(S.age<18){S.money+=ri(1,5)}
-// 投資・不動産の変動
+if(S.money<-300){S.happy=clamp(S.happy-8);S.health=clamp(S.health-3);allHappy(-3);notes.push("⚠ お金がピンチ…家族みんなにストレス")}
 if(S.invest>0){var r=rnd(-0.10,0.18);S.invest=Math.max(0,Math.round(S.invest*(1+r)));notes.push("投資は"+(r>=0?"+":"")+(r*100).toFixed(0)+"%")}
-var hh=curHouse();if(hh.buy&&S.houseValue>0){S.houseValue=Math.round(S.houseValue*rnd(0.98,1.03))}
-// 家族
-S.children.forEach(function(c){c.age++});
-if(S.partner)S.partner.age++;
-S.family.forEach(function(m){if(!m.dead)m.age++;if(m.age>ri(85,100)&&Math.random()<0.1){m.dead=true;addLog(S.age,m.role+"の"+m.name+"さんが亡くなった…")}});
-// 家の広さチェック
-if(familySize()>curHouse().cap){S.happy=clamp(S.happy-7);S.health=clamp(S.health-3);notes.push("⚠ 家が手狭で家族がストレス！ 資産タブで引っ越しを検討して")}
-// 加齢
+if(h.buy&&S.houseValue>0)S.houseValue=Math.round(S.houseValue*rnd(0.98,1.03));
+// 家族の加齢
+S.children.forEach(function(c){c.age++;c.happy=clamp(c.happy+ri(-3,3))});
+if(S.partner){S.partner.age++;S.partner.happy=clamp(S.partner.happy+ri(-3,3))}
+S.pets=S.pets.filter(function(p){p.age++;if(p.age>=p.life){addLog(S.age,"🐾 "+p.name+"が虹の橋を渡った…ありがとう");allHappy(-6);return false}return true});
+S.family.forEach(function(m){if(!m.dead){m.age++;if(m.age>90&&Math.random()<0.12){m.dead=true;addLog(S.age,m.role+"の"+m.name+"さんが亡くなった…")}}});
+if(homeMembers()>curHouse().cap){S.happy=clamp(S.happy-6);allHappy(-3);notes.push("⚠ 家が手狭！ 資産タブで広い家へ")}
+if(S.pets.length)allHappy(1);
 if(S.age>=50)S.health=clamp(S.health-ri(0,3));
 if(S.age>=70)S.health=clamp(S.health-ri(1,4));
-if(S.happy<25)S.health=clamp(S.happy<25?S.health-2:S.health);
+if(S.happy<25)S.health=clamp(S.health-2);
 S.peakAssets=Math.max(S.peakAssets,totalAssets());
-// 死亡判定
-if(S.health<=0||S.age>=S.lifespan){die();render();save();return}
-// イベント決定
-var ev=milestoneEvent();
-if(!ev&&Math.random()<0.72)ev=randomEvent();
-if(!ev)ev=flavorEvent();
-setEvent(ev);
+// 子どもの節目
+S.children.forEach(function(c){if(!c.out){var ev=childMilestone(c);if(ev)queueEvent(ev)}});
+// 退職
+if(S.age===65&&S.job){queueEvent({who:"あなた",title:"🌇 定年退職",desc:"長年の仕事に区切り。退職金が入った。",choices:[{label:"ゆっくり余生を楽しむ",sub:"お金+800万・幸福+8",fx:{money:800,happy:8},special:function(){S.job=null;S.flags.retired=true}}]});}
+// 死亡
+if(S.health<=0||S.age>=S.lifespan){die();save();render();return}
+// イベント
+if(!S.queue.length&&Math.random()<0.8)queueEvent(randomEvent());
+if(!S.queue.length)queueEvent(flavorEvent());
+curEvent=S.queue.shift();S.flags.evPending=true;
 if(notes.length)addLog(S.age,notes.join("／"));
 save();render();
 }
 function die(){
 S.dead=true;
-S.family.push({name:S.name,role:S.gen+"代目 当主",job:S.job?S.job.name:(S.student?"学生":"無職"),age:S.age,dead:true,gen:S.gen,icon:S.gender==="男"?"👨":"👩",assets:totalAssets()});
-var heirs=S.children.filter(function(c){return c.age>=16});
+S.family.push({name:S.name,role:S.gen+"代目 当主",job:S.job?S.job.name:"無職",age:S.age,dead:true,gen:S.gen,icon:S.gender==="男"?"👨":"👩",assets:totalAssets()});
+var heirs=S.children.filter(function(c){return c.age>=18});
 var desc=S.name+"は"+S.age+"歳で亡くなった。一代で総資産"+totalAssets().toLocaleString()+"万円（ピーク "+S.peakAssets.toLocaleString()+"万円）を築いた。";
 if(heirs.length){
-setEvent({title:"🕯 "+S.name+"の死と継承",desc:desc+" 次の当主を選んで一族を続けよう（資産の8割を相続）。",choices:heirs.map(function(c,i){return {label:c.name+"（"+c.age+"歳）が継ぐ",sub:"第"+(S.gen+1)+"代へ",fx:{},special:function(){succeed(c)}}})});
+curEvent={who:"家族",title:"🕯 "+S.name+"の死と継承",desc:desc+" 次の当主を選んで一族を続けよう（資産の8割を相続）。",choices:heirs.map(function(c){return {label:c.name+"（"+c.age+"歳・"+(c.job||"無職")+"）が継ぐ",sub:"第"+(S.gen+1)+"代へ",fx:{},special:function(){succeed(c)}}})};
 }else if(S.children.length){
 var c0=S.children[0];
-setEvent({title:"🕯 "+S.name+"の死",desc:desc+" 子どもはまだ幼いが、親戚に育てられ一族は続く。",choices:[{label:c0.name+"が成長して継ぐ",sub:"第"+(S.gen+1)+"代へ",fx:{},special:function(){succeed(c0)}}]});
+curEvent={who:"家族",title:"🕯 "+S.name+"の死",desc:desc+" 子どもはまだ幼いが、親戚に育てられ一族は続く。",choices:[{label:c0.name+"が成長して継ぐ",sub:"第"+(S.gen+1)+"代へ",fx:{},special:function(){succeed(c0)}}]};
 }else{
-setEvent({title:"🕯 一族の終わり",desc:desc+" 後継ぎがいないため、"+S.surname+"家の物語はここで終わる…。"+S.gen+"代続いた。",choices:[{label:"新しい一族で始める",sub:"タイトルへ",fx:{},special:function(){LS.del(SAVE_KEY);location.reload()}}]});
+curEvent={who:"家族",title:"🕯 一族の終わり",desc:desc+" 後継ぎがいないため、"+S.surname+"家の物語はここで終わる…。"+S.gen+"代続いた。",choices:[{label:"新しい一族で始める",sub:"タイトルへ",fx:{},special:function(){LS.del(SAVE_KEY);location.reload()}}]};
 }
+S.flags.evPending=true;
 addLog(S.age,"亡くなった。総資産"+totalAssets().toLocaleString()+"万円");
 }
 function succeed(child){
 var inherit=Math.round(totalAssets()*0.8);
-var oldGen=S.gen, oldFamily=S.family.slice(), oldSurname=S.surname;
-var kids=S.children.filter(function(c){return c!==child}).map(function(c){return {name:c.name,role:"兄弟姉妹",job:"-",age:c.age,dead:false,gen:oldGen+1,icon:c.gender==="男"?"👦":"👧"}});
-S=newLife(child.name,child.gender,inherit);
-S.gen=oldGen+1;S.surname=oldSurname;S.age=Math.max(16,child.age);S.iq=clamp(child.iq||ri(40,70));S.looks=clamp(child.looks||ri(30,90));S.health=ri(70,95);
-S.family=oldFamily.concat(kids);
-S.year=2026+S.gen*28+S.age;
+var oldGen=S.gen,oldFamily=S.family.slice(),oldSurname=S.surname;
+var sibs=S.children.filter(function(c){return c!==child}).map(function(c){return {name:c.name,role:"兄弟姉妹",job:c.job||"-",age:c.age,dead:false,gen:oldGen+1,icon:c.gender==="男"?"👦":"👧"}});
+var startAge=Math.max(20,child.age);
+S={gen:oldGen+1,surname:oldSurname,name:child.name,gender:child.gender,age:startAge,year:2046+oldGen*30+startAge,
+health:ri(70,95),happy:clamp(child.happy),iq:clamp(child.iq),looks:clamp(child.looks),
+money:inherit,invest:0,edu:child.flags.uni?2:child.flags.senmon?1:0,job:null,jobLevel:1,jobYears:0,
+partner:null,married:false,affection:0,children:[],pets:[],biz:[],
+house:"one",houseValue:0,actionUsed:false,dead:false,lifespan:ri(74,94),
+family:oldFamily.concat(sibs),log:[],flags:{},peakAssets:inherit,queue:[]};
+if(child.job){var j=JOBS.filter(function(x){return x.name===child.job})[0];if(j)S.job={id:j.id,name:j.name,salary:j.salary}}
 addLog(S.age,"第"+S.gen+"代 "+child.name+"が当主に。相続財産 "+inherit.toLocaleString()+"万円");
-setEvent(flavorEvent());
+queueEvent(flavorEvent());curEvent=S.queue.shift();S.flags.evPending=false;
 }
 // ===== 今年の行動 =====
 function doAction(kind){
-if(S.actionUsed||S.pendingEvent||S.dead){return}
+if(S.actionUsed||S.dead)return;
+if(S.flags.evPending)return;
 var msg="";
-if(kind==="study"){var g=ri(3,6);S.iq=clamp(S.iq+g);S.happy=clamp(S.happy-1);msg="勉強した 知性+"+g}
+if(kind==="study"){var g=ri(3,6);S.iq=clamp(S.iq+g);S.happy=clamp(S.happy-1);msg="勉強・自己研鑽した 知性+"+g}
 else if(kind==="sport"){var g2=ri(3,6);S.health=clamp(S.health+g2);S.looks=clamp(S.looks+1);msg="運動した 健康+"+g2}
-else if(kind==="play"){var g3=ri(4,7);S.happy=clamp(S.happy+g3);msg="思い切り遊んだ 幸福+"+g3}
-else if(kind==="baito"){if(S.age<15)return;var m=ri(20,45);S.money+=m;S.iq=clamp(S.iq-1);msg="バイトで稼いだ お金+"+m+"万"}
+else if(kind==="family"){allHappy(5);msg="家族と過ごした 家族みんな幸福+5"}
 else if(kind==="shikaku"){if(S.money<20)return;S.money-=20;var g4=ri(3,5);S.iq=clamp(S.iq+g4);msg="資格勉強した 知性+"+g4+" お金-20万"}
 else if(kind==="hospital"){if(S.money<30)return;S.money-=30;var g5=ri(5,10);S.health=clamp(S.health+g5);msg="病院で治療 健康+"+g5+" お金-30万"}
 else if(kind==="zangyo"){if(!S.job)return;var m2=Math.round(S.job.salary*0.15);S.money+=m2;S.health=clamp(S.health-4);S.flags.hustle=(S.flags.hustle||0)+1;msg="残業した お金+"+m2+"万 健康-4"}
-else if(kind==="jobchange"){if(!S.job)return;msg=jobHunt(true)+"（転職）"}
-else if(kind==="findlove"){if(S.partner)return;if(Math.random()<0.35+S.looks/200){msg=meetPartner()}else{S.happy=clamp(S.happy-3);msg="いい出会いはなかった… 幸福-3"}}
-else if(kind==="date"){if(!S.partner)return;S.money-=8;S.affection=Math.min(100,S.affection+ri(8,15));S.happy=clamp(S.happy+4);msg="デートした 好感度"+S.affection+" お金-8万"}
-else if(kind==="propose"){
-if(!S.partner||S.married)return;
-if(S.affection>=65&&S.age>=20){S.married=true;S.happy=clamp(S.happy+12);S.money-=80;S.family.push({name:S.partner.name,role:"配偶者",job:S.partner.job,age:S.partner.age,dead:false,gen:S.gen,icon:S.partner.icon});msg="💍 プロポーズ成功！ 結婚した（式費用-80万）"}
-else{S.affection=Math.max(0,S.affection-10);msg="プロポーズは早かったみたい…好感度-10（65以上で成功しやすい）"}}
-else if(kind==="baby"){
-if(!S.married||S.age<20||S.age>46)return;
-var g=S.children.length%2? "女":"男";var nm=pick(g==="男"?MALE:FEMALE);
-S.children.push({name:nm,gender:g,age:0,iq:ri(35,75),looks:ri(30,95)});
-S.money-=30;S.happy=clamp(S.happy+8);msg="👶 "+nm+"が生まれた！ お金-30万"}
-else if(kind==="adopt"){
-if(!S.married||S.money<50)return;S.money-=50;
-var g2=S.children.length%2?"男":"女";var nm2=pick(g2==="男"?MALE:FEMALE);
-S.children.push({name:nm2,gender:g2,age:ri(1,5),iq:ri(35,75),looks:ri(30,95),adopted:true});
-S.happy=clamp(S.happy+7);msg="🤝 養子として"+nm2+"を迎えた お金-50万"}
-else if(kind==="kigyo"){
-if(S.money<300||S.age<22)return;S.money-=300;
-if(Math.random()<0.35+S.iq/200){S.job={id:"kigyo",name:"起業家",salary:650};S.jobLevel=1;S.jobYears=0;msg="🚀 起業成功！ 起業家になった（年収は毎年変動）"}
+else if(kind==="jobchange"){if(!S.job)return;queueEvent(jobOfferEvent(false));msg="転職活動を始めた（来年候補が出る）"}
+else if(kind==="kigyoact"){
+if(S.money<300)return;S.money-=300;
+if(Math.random()<0.35+S.iq/200){S.job={id:"kigyo",name:"起業家",salary:650};S.jobLevel=1;S.jobYears=0;msg="🚀 起業成功！ 起業家になった"}
 else{S.happy=clamp(S.happy-8);msg="🚀 起業は失敗…300万円を失った 幸福-8"}}
+else if(kind==="findlove"){if(S.partner)return;if(Math.random()<0.35+S.looks/200){msg=meetPartner()}else{S.happy=clamp(S.happy-3);msg="いい出会いはなかった… 幸福-3"}}
+else if(kind==="date"){if(!S.partner)return;S.money-=8;S.affection=Math.min(100,S.affection+ri(8,15));if(S.partner)S.partner.happy=clamp(S.partner.happy+4);S.happy=clamp(S.happy+4);msg="デートした 好感度"+S.affection+" お金-8万"}
+else if(kind==="propose"){if(!S.partner||S.married)return;msg=doPropose()}
+else if(kind==="baby"){if(!S.married||S.age<20||S.age>46)return;var c=haveBaby();S.money-=30;allHappy(5);msg="👶 "+c.name+"が生まれた！ お金-30万"}
+else if(kind==="adopt"){if(!S.married||S.money<50)return;S.money-=50;var g3=Math.random()<0.5?"男":"女";var nm2=pick(g3==="男"?MALE:FEMALE);var c2=newChild(nm2,g3,ri(1,5),true);S.children.push(c2);allHappy(5);msg="🤝 養子として"+nm2+"を迎えた お金-50万"}
+else if(kind==="kidplay"){
+var ks=S.children.filter(function(c){return!c.out&&c.age<18});if(!ks.length)return;var kc=pick(ks);kc.happy=clamp(kc.happy+8);kc.iq=clamp(kc.iq+1);msg=kc.name+"と遊んだ "+kc.name+" 幸福+8"}
 S.actionUsed=true;addLog(S.age,""+msg);save();render();
 }
 // ===== 資産 =====
@@ -447,6 +490,12 @@ function doInvest(amount){
 if(amount>0&&S.money<amount){alert("現金が足りないよ");return}
 if(amount<0&&S.invest<-amount){alert("投資残高が足りないよ");return}
 S.money-=amount;S.invest+=amount;save();render();
+}
+function buyBiz(id){
+var b=BIZ.filter(function(x){return x.id===id})[0];
+if(!b||S.biz.indexOf(id)>=0)return;
+if(S.money<b.cost){alert("現金が足りないよ（"+b.cost.toLocaleString()+"万円必要）");return}
+S.money-=b.cost;S.biz.push(id);addLog(S.age,b.name+"を買った！ 毎年 約"+b.income+"万円の利益");save();render();
 }
 function moveHouse(id){
 var h=HOUSES.filter(function(x){return x.id===id})[0];if(!h||S.house===id)return;
@@ -459,68 +508,153 @@ function showTab(t){
 ["life","tree","asset"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==t);document.getElementById("tab-"+x).classList.toggle("on",x===t)});
 render();
 }
-function stageIcon(){var a=S.age;if(a<3)return "👶";if(a<13)return S.gender==="男"?"👦":"👧";if(a<20)return S.gender==="男"?"🧑":"👩";if(a<60)return S.gender==="男"?"👨":"👩";return S.gender==="男"?"👴":"👵"}
+function stageIcon(age,gender){if(age<3)return "👶";if(age<13)return gender==="男"?"👦":"👧";if(age<20)return gender==="男"?"🧑":"👩";if(age<60)return gender==="男"?"👨":"👩";return gender==="男"?"👴":"👵"}
 function bar(label,val,color){return '<div class="bar"><div class="lab"><span>'+label+'</span><span>'+val+'</span></div><div class="track"><div class="fill" style="width:'+val+'%;background:'+color+'"></div></div></div>'}
 function render(){
 if(!S)return;
 document.getElementById("tbAge").textContent=S.age+"歳";
 document.getElementById("tbGen").textContent=S.gen+"代目";
 document.getElementById("tbMoney").textContent=moneyFmt(S.money);
-document.getElementById("avatar").textContent=stageIcon();
+// 家族カード
+var fc='<div class="famCard"><div class="fi">'+stageIcon(S.age,S.gender)+'</div><div class="fn">'+S.name+'</div><div class="fd">'+S.age+'歳・当主<br>'+(S.job?S.job.name:"無職")+'</div><div class="miniBar"><div style="width:'+S.happy+'%"></div></div></div>';
+if(S.partner)fc+='<div class="famCard"><div class="fi">'+S.partner.icon+'</div><div class="fn">'+S.partner.name+'</div><div class="fd">'+S.partner.age+'歳<br>'+(S.married?"配偶者":S.partner.job)+'</div><div class="miniBar"><div style="width:'+S.partner.happy+'%"></div></div></div>';
+S.children.forEach(function(c){fc+='<div class="famCard"><div class="fi">'+stageIcon(c.age,c.gender)+'</div><div class="fn">'+c.name+'</div><div class="fd">'+c.age+'歳'+(c.out?"・独立":c.job?"・"+c.job:c.age>=18?"":"・子ども")+(c.kids&&c.kids.length?"<br>孫"+c.kids.length+"人":"")+'</div><div class="miniBar"><div style="width:'+c.happy+'%"></div></div></div>'});
+S.pets.forEach(function(p){fc+='<div class="famCard"><div class="fi">'+(p.type==="犬"?"🐶":"🐱")+'</div><div class="fn">'+p.name+'</div><div class="fd">'+p.age+'歳・'+p.type+'</div><div class="miniBar"><div style="width:90%"></div></div></div>'});
+document.getElementById("famRow").innerHTML=fc;
+var members=[{name:S.name,age:S.age,gender:S.gender,kind:"person"}];
+if(S.partner)members.push({name:S.partner.name,age:S.partner.age,gender:S.partner.icon==="👨"?"男":"女",kind:"person"});
+S.children.forEach(function(c){if(!c.out)members.push({name:c.name,age:c.age,gender:c.gender,kind:"person"})});
+S.pets.forEach(function(p){members.push({name:p.name,age:p.age,kind:p.type==="犬"?"dog":"cat"})});
+document.getElementById("sceneBox").innerHTML=sceneSVG(members,S.house);
+document.getElementById("avatar").textContent=stageIcon(S.age,S.gender);
 document.getElementById("heroName").textContent=S.surname+" "+S.name+(S.dead?"（故人）":"");
 var meta=[];
-meta.push(S.student?(S.uni?"大学生":"専門学生"):S.job?S.job.name+" Lv."+S.jobLevel+"・年収"+S.job.salary+"万":"無職");
-meta.push("🏠 "+curHouse().name+"（"+familySize()+"/"+curHouse().cap+"人）");
-if(S.partner)meta.push((S.married?"💍 ":"💕 ")+S.partner.name+"さん"+(S.married?"（配偶者）":"（好感度"+S.affection+"）"));
-if(S.children.length)meta.push("👶 子ども"+S.children.length+"人："+S.children.map(function(c){return c.name+"("+c.age+")"}).join("、"));
+meta.push(S.job?S.job.name+" Lv."+S.jobLevel+"・年収"+S.job.salary+"万":"無職（就職活動をしよう）");
+meta.push("🏠 "+curHouse().name+"（同居"+homeMembers()+"/"+curHouse().cap+"人）");
+if(S.biz.length)meta.push("🏪 お店 "+S.biz.length+"軒経営中");
 document.getElementById("heroMeta").innerHTML=meta.join("<br>");
 document.getElementById("statCard").innerHTML=
-bar("❤️ 健康",S.health,"#e84a6a")+bar("😊 幸福度",S.happy,"#f2a541")+bar("🧠 知性",S.iq,"#4a7de8")+bar("✨ 外見",S.looks,"#b45ae8")+
-'<div class="kv"><span>総資産</span><b>'+moneyFmt(totalAssets())+'</b></div>';
-// イベント
+bar("❤️ 健康",S.health,"#e84a6a")+bar("😊 幸福度（本人）",S.happy,"#f2a541")+bar("🧠 知性",S.iq,"#4a7de8")+bar("✨ 外見",S.looks,"#b45ae8")+
+'<div class="kv"><span>👨‍👩‍👧 家族全員の幸福度</span><b>'+familyHappy()+'</b></div><div class="kv"><span>総資産</span><b>'+moneyFmt(totalAssets())+'</b></div>';
 var eb=document.getElementById("eventBox");
-if(curEvent){eb.innerHTML='<div class="evTitle">'+curEvent.title+'</div><div class="evDesc">'+curEvent.desc+'</div>'+curEvent.choices.map(function(c,i){return '<button class="choice" onclick="choose('+i+')"><b>'+c.label+'</b><span>'+(c.sub||"")+'</span></button>'}).join("")}
-document.getElementById("nextYearBtn").disabled=S.pendingEvent||S.dead;
-document.getElementById("nextYearBtn").textContent=S.pendingEvent?"👆 まず上の選択をしてね":"⏩ 1年進む（"+(S.age+1)+"歳へ）";
-// 行動
+if(curEvent){eb.innerHTML='<div class="evBanner">'+(curEvent.who?'<span class="evWho">👤 '+curEvent.who+'のイベント</span>':"")+'<div class="evTitle">'+curEvent.title+'</div></div><div class="evDesc">'+curEvent.desc+'</div>'+curEvent.choices.map(function(c,i){return '<button class="choice" onclick="chooseEv('+i+')"><b>'+c.label+'</b><span>'+(c.sub||"")+'</span></button>'}).join("")}
+document.getElementById("nextYearBtn").disabled=!!(curEvent&&S.flags.evPending);
+document.getElementById("nextYearBtn").textContent=(curEvent&&S.flags.evPending)?"👆 まず上の選択をしてね":"⏩ 1年進む（"+(S.age+1)+"歳へ）";
 var acts=[];
-function A(kind,label,ok){acts.push({kind:kind,label:label,ok:ok})}
-A("study","📚 勉強する",S.age>=4);A("sport","🏃 運動する",true);A("play","🎮 遊ぶ・休む",true);
-if(S.age>=15)A("baito","🧑‍🍳 アルバイト",!S.job);
-if(S.age>=18)A("shikaku","📜 資格勉強（20万）",S.money>=20);
-if(S.job)A("zangyo","💼 残業する",true);if(S.job)A("jobchange","🔄 転職活動",S.age>=20);
-if(S.age>=18&&!S.partner)A("findlove","💘 恋人を探す",true);
-if(S.partner&&!S.married)A("date","💕 デート（8万）",S.money>=8);
-if(S.partner&&!S.married)A("propose","💍 プロポーズ",S.age>=20);
-if(S.married)A("baby","👶 子どもを作る",S.age>=20&&S.age<=46);
-if(S.married)A("adopt","🤝 養子を迎える（50万）",S.money>=50);
-if(S.age>=22)A("kigyo","🚀 起業する（300万）",S.money>=300);
+function A(kind,label,ok){if(ok)acts.push({kind:kind,label:label})}
+A("study","📚 自己研鑽",true);A("sport","🏃 運動する",true);A("family","👨‍👩‍👧 家族と過ごす",true);
+A("shikaku","📜 資格勉強（20万）",S.money>=20);
+A("zangyo","💼 残業する",!!S.job);A("jobchange","🔄 転職活動",!!S.job);
+A("kigyoact","🚀 起業する（300万）",S.money>=300&&S.age>=20);
+A("findlove","💘 恋人を探す",!S.partner&&S.age<=50);
+A("date","💕 デート（8万）",!!S.partner&&!S.married&&S.money>=8);
+A("propose","💍 プロポーズ",!!S.partner&&!S.married);
+A("baby","👶 子どもを作る",S.married&&S.age<=46);
+A("adopt","🤝 養子を迎える（50万）",S.married&&S.money>=50);
+A("kidplay","🧸 子どもと遊ぶ",S.children.some(function(c){return!c.out&&c.age<18}));
 A("hospital","🏥 病院に行く（30万）",S.money>=30&&S.health<80);
-document.getElementById("actionGrid").innerHTML=acts.filter(function(a){return a.ok}).map(function(a){return '<button class="btn '+(S.actionUsed||S.pendingEvent?"sub":"green")+' small" '+(S.actionUsed||S.pendingEvent?"disabled":"")+' onclick="doAction(\''+a.kind+'\')">'+a.label+'</button>'}).join("");
+document.getElementById("actionGrid").innerHTML=acts.map(function(a){return '<button class="btn '+(S.actionUsed||S.flags.evPending?"sub":"green")+' small" '+((S.actionUsed||S.flags.evPending)?"disabled":"")+' onclick="doAction(\''+a.kind+'\')">'+a.label+'</button>'}).join("");
 document.getElementById("actionNote").textContent=S.actionUsed?"（今年はもう行動済み）":"（1年に1つ）";
-// ログ
 document.getElementById("logBox").innerHTML=S.log.map(function(l){return '<div><span class="yr">'+l.age+'歳</span> '+l.txt+'</div>'}).join("")||'<div>まだ記録なし</div>';
-// 家系図
-var tb=document.getElementById("treeBox");if(tb){
+var tb=document.getElementById("treeBox");
+if(tb){
 var html="";
 S.family.slice().reverse().forEach(function(m){html+='<div class="treeItem"><span class="ic">'+(m.icon||"👤")+'</span><div><span class="who">'+m.name+'</span><span class="badge'+(m.dead?" dead":"")+'">'+(m.dead?"故人":m.age+"歳")+'</span><div class="det">'+m.role+"／"+(m.job||"-")+(m.assets?"／残した資産 "+m.assets.toLocaleString()+"万円":"")+"／第"+m.gen+"世代</div></div></div>"});
-html+='<div class="treeItem"><span class="ic">'+stageIcon()+'</span><div><span class="who">'+S.name+'</span><span class="badge now">現在の当主</span><div class="det">第'+S.gen+'代／'+(S.job?S.job.name:"無職")+'／総資産 '+totalAssets().toLocaleString()+'万円</div></div></div>';
-S.children.forEach(function(c){html+='<div class="treeItem"><span class="ic">'+(c.age<13?"🧒":"🧑")+'</span><div><span class="who">'+c.name+'</span><span class="badge">'+c.age+'歳</span><div class="det">子ども'+(c.adopted?"（養子）":"")+'／知性'+c.iq+'</div></div></div>'});
+html+='<div class="treeItem"><span class="ic">'+stageIcon(S.age,S.gender)+'</span><div><span class="who">'+S.name+'</span><span class="badge now">現在の当主</span><div class="det">第'+S.gen+'代／'+(S.job?S.job.name:"無職")+'／総資産 '+totalAssets().toLocaleString()+'万円</div></div></div>';
+S.children.forEach(function(c){
+html+='<div class="treeItem"><span class="ic">'+stageIcon(c.age,c.gender)+'</span><div><span class="who">'+c.name+'</span><span class="badge">'+c.age+'歳</span><div class="det">子ども'+(c.adopted?"（養子）":"")+(c.out?"・独立":"")+'／'+(c.job||"学生・子ども")+'／知性'+c.iq+'</div></div></div>';
+(c.kids||[]).forEach(function(k){html+='<div class="treeItem"><span class="ic">👶</span><div><span class="who">'+k+'</span><div class="det">孫（'+c.name+'の子）／第'+(S.gen+2)+'世代</div></div></div>'});
+});
+S.pets.forEach(function(p){html+='<div class="treeItem"><span class="ic">'+(p.type==="犬"?"🐶":"🐱")+'</span><div><span class="who">'+p.name+'</span><span class="badge">'+p.age+'歳</span><div class="det">ペット／'+p.type+'</div></div></div>'});
 tb.innerHTML=html;
 }
-// 資産
 document.getElementById("asMoney").textContent=moneyFmt(S.money);
 document.getElementById("asInvest").textContent=moneyFmt(S.invest);
 document.getElementById("asHouse").textContent=moneyFmt(curHouse().buy?S.houseValue:0);
+document.getElementById("asBiz").textContent=moneyFmt(bizValue());
 document.getElementById("asTotal").textContent=moneyFmt(totalAssets());
-document.getElementById("houseNote").textContent="現在の家族は"+familySize()+"人。定員"+curHouse().cap+"人を超えると毎年幸福と健康が下がるよ。";
+document.getElementById("bizBox").innerHTML=BIZ.map(function(b){
+var owned=S.biz.indexOf(b.id)>=0;
+return '<div class="houseRow'+(owned?" now":"")+'"><div class="hn">'+b.name+(owned?' <span class="badge now">経営中</span>':"")+'</div><div class="note">価格 '+b.cost.toLocaleString()+'万円／利益 年 約'+b.income+'万円（±30%変動）</div>'+(owned?"":'<button class="btn gold small" onclick="buyBiz(\''+b.id+'\')">買って経営する</button>')+'</div>'}).join("");
+document.getElementById("houseNote").textContent="同居メンバーは"+homeMembers()+"人（ペット含む）。定員"+curHouse().cap+"人を超えると毎年みんなの幸福が下がるよ。";
 document.getElementById("houseBox").innerHTML=HOUSES.map(function(h){
 var now=S.house===h.id;
-var cost=h.buy?"購入 "+h.buy.toLocaleString()+"万円＋維持 年"+h.maint+"万":h.rent?"家賃 年"+h.rent+"万":"無料";
+var cost=h.buy?"購入 "+h.buy.toLocaleString()+"万円＋維持 年"+h.maint+"万":"家賃 年"+h.rent+"万";
 return '<div class="houseRow'+(now?" now":"")+'"><div class="hn">'+h.name+(now?' <span class="badge now">居住中</span>':"")+'</div><div class="note">'+h.desc+'<br>定員'+h.cap+'人／'+cost+'</div>'+(now?"":'<button class="btn blue small" onclick="moveHouse(\''+h.id+'\')">'+(h.buy?"買って引っ越す":"引っ越す")+'</button>')+'</div>'}).join("");
 }
-// 起動時：セーブがあれば「つづき」表示
+function hashCode(str){var h=0;for(var i=0;i<str.length;i++){h=(h*31+str.charCodeAt(i))>>>0}return h}
+var SKIN=["#ffd9b3","#f7c489","#e8a06a","#c97e4e"];
+var HAIRC=["#3a2a1a","#6b4423","#a9743f","#222222","#8a8a8a","#d96c33","#4a4a6a"];
+var SHIRT=["#e86a4a","#4a7de8","#3d9970","#f2a541","#b45ae8","#e84a8a","#2aa5a0","#5a7d2a"];
+function charSVG(m,x,y,scale){
+var h=hashCode(m.name+"x"+(m.age||0));
+var skin=SKIN[h%SKIN.length];
+var hair=(m.age>=62)?"#c9c9c9":HAIRC[h%HAIRC.length];
+var shirt=SHIRT[(h>>3)%SHIRT.length];
+var female=m.gender==="女";
+var g='<g transform="translate('+x+','+y+') scale('+scale+')">';
+// 脚
+g+='<rect x="-11" y="34" width="9" height="20" rx="4" fill="#44506b"/><rect x="2" y="34" width="9" height="20" rx="4" fill="#44506b"/>';
+// 体
+g+='<rect x="-16" y="2" width="32" height="36" rx="12" fill="'+shirt+'"/>';
+// 腕
+g+='<rect x="-22" y="6" width="8" height="24" rx="4" fill="'+shirt+'"/><rect x="14" y="6" width="8" height="24" rx="4" fill="'+shirt+'"/>';
+// 頭
+g+='<circle cx="0" cy="-14" r="17" fill="'+skin+'"/>';
+// 髪
+if(female){g+='<path d="M -17 -16 A 17 17 0 0 1 17 -16 L 17 6 L 10 6 L 10 -12 A 12 12 0 0 0 -10 -12 L -10 6 L -17 6 Z" fill="'+hair+'"/>'}
+else{g+='<path d="M -17 -15 A 17 17 0 0 1 17 -15 L 17 -20 A 17 10 0 0 0 -17 -20 Z" fill="'+hair+'"/><path d="M -17 -16 A 17 17 0 0 1 17 -16 L 17 -22 L -17 -22 Z" fill="'+hair+'"/>'}
+// 目と口
+g+='<circle cx="-6" cy="-13" r="2" fill="#33261a"/><circle cx="6" cy="-13" r="2" fill="#33261a"/>';
+g+='<path d="M -4 -6 Q 0 -3 4 -6" stroke="#33261a" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+g+='<circle cx="-11" cy="-8" r="3" fill="#ffb3a0" opacity="0.7"/><circle cx="11" cy="-8" r="3" fill="#ffb3a0" opacity="0.7"/>';
+g+='</g>';
+// 名前プレート
+g+='<g transform="translate('+x+','+(y+62*scale)+')"><rect x="-30" y="-9" width="60" height="16" rx="8" fill="rgba(51,38,26,0.75)"/><text x="0" y="3" text-anchor="middle" font-size="10" fill="#ffe9c9" font-weight="bold">'+m.name+'</text></g>';
+return g;
+}
+function petSVG(m,x,y){
+var emoji=m.kind==="dog"?"🐶":"🐱";
+return '<text x="'+x+'" y="'+y+'" font-size="30" text-anchor="middle">'+emoji+'</text><g transform="translate('+x+','+(y+14)+')"><rect x="-24" y="-8" width="48" height="14" rx="7" fill="rgba(51,38,26,0.75)"/><text x="0" y="2.5" text-anchor="middle" font-size="9" fill="#ffe9c9" font-weight="bold">'+m.name+'</text></g>';
+}
+var HOUSE_STYLE={
+one:{wall:"#ffe9d6",floor:"#d9a066",extra:0},two:{wall:"#e3f2ff",floor:"#c98d5a",extra:1},
+fam:{wall:"#e8f7e3",floor:"#c98d5a",extra:2},mansion:{wall:"#f3e8ff",floor:"#b07a45",extra:3},
+house:{wall:"#fff3da",floor:"#a9713f",extra:4},lux:{wall:"#ffe3ef",floor:"#8a5a2b",extra:5}
+};
+function sceneSVG(members,houseId){
+var st=HOUSE_STYLE[houseId]||HOUSE_STYLE.one;
+var W=520,H=215,floorY=168;
+var g='<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
+g+='<rect width="'+W+'" height="'+floorY+'" fill="'+st.wall+'"/><rect y="'+floorY+'" width="'+W+'" height="'+(H-floorY)+'" fill="'+st.floor+'"/>';
+g+='<rect y="'+(floorY-4)+'" width="'+W+'" height="5" fill="rgba(0,0,0,0.08)"/>';
+// 窓
+g+='<g><rect x="30" y="26" width="92" height="76" rx="8" fill="#bfe6ff" stroke="#fff" stroke-width="5"/><line x1="76" y1="26" x2="76" y2="102" stroke="#fff" stroke-width="4"/><line x1="30" y1="64" x2="122" y2="64" stroke="#fff" stroke-width="4"/><circle cx="98" cy="42" r="9" fill="#ffd76a"/></g>';
+// グレードで増える家具
+if(st.extra>=1)g+='<g><rect x="420" y="96" width="72" height="52" rx="6" fill="#574433"/><rect x="428" y="104" width="56" height="36" rx="4" fill="#9fd8ff"/></g>'; // TV
+if(st.extra>=2)g+='<g><rect x="238" y="128" width="120" height="34" rx="12" fill="#e86a4a"/><rect x="228" y="112" width="140" height="24" rx="12" fill="#f0805f"/></g>'; // ソファ
+if(st.extra>=3)g+='<g><circle cx="452" cy="140" r="14" fill="#3d9970"/><rect x="446" y="146" width="12" height="16" fill="#b5651d"/><circle cx="66" cy="140" r="12" fill="#3d9970"/><rect x="61" y="146" width="10" height="14" fill="#b5651d"/></g>'; // 観葉植物
+if(st.extra>=4)g+='<g><rect x="150" y="30" width="70" height="52" rx="4" fill="#fff" stroke="#d9c9a8" stroke-width="3"/><circle cx="185" cy="50" r="11" fill="#ffd76a"/><rect x="162" y="66" width="46" height="6" fill="#d9c9a8"/></g>'; // 額縁
+if(st.extra>=5)g+='<g><line x1="330" y1="0" x2="330" y2="20" stroke="#c9a227" stroke-width="3"/><circle cx="330" cy="30" r="7" fill="#ffd76a"/><circle cx="312" cy="24" r="5" fill="#ffd76a"/><circle cx="348" cy="24" r="5" fill="#ffd76a"/></g>'; // シャンデリア
+// ラグ
+g+='<ellipse cx="260" cy="188" rx="180" ry="14" fill="rgba(255,255,255,0.25)"/>';
+// キャラ配置
+var people=members.filter(function(m){return m.kind==="person"});
+var pets=members.filter(function(m){return m.kind!=="person"});
+var n=Math.max(people.length,1);
+people.forEach(function(m,i){
+var x=n===1?260:70+i*((W-140)/Math.max(n-1,1));
+var sc=m.age<6?0.55:m.age<13?0.72:m.age<18?0.88:1.0;
+var charY=floorY+8;
+g+=charSVG(m,x,charY,sc);
+});
+pets.forEach(function(m,i){g+=petSVG(m,60+i*430,floorY+22)});
+g+='</svg>';
+return g;
+}
+function chooseEv(i){choose(i)}
 if(LS.get(SAVE_KEY)){document.getElementById("continueBtn").classList.remove("hidden")}
+try{document.getElementById("demoScene").innerHTML=sceneSVG([{name:"あなた",age:28,gender:"男",kind:"person"},{name:"パートナー",age:27,gender:"女",kind:"person"},{name:"子ども",age:5,gender:"女",kind:"person"},{name:"ポチ",age:2,kind:"dog"}],"house")}catch(e){}
 </script>
 </body>
 </html>
