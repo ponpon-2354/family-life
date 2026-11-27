@@ -71,6 +71,23 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 #sceneBox svg{width:100%;height:auto;display:block;border-radius:14px}
 .evBanner{border-radius:14px;padding:10px 12px;margin:-4px -4px 10px;background:linear-gradient(135deg,#ffe3ef,#fff3da)}
 .startScene{margin:0 0 12px}
+.hud{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pill{flex:1;min-width:70px;background:#33261a;color:#ffe9c9;border-radius:999px;padding:8px 6px;text-align:center;font-weight:800;font-size:13.5px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.pill.money{color:#ffd76a}.pill.happy{background:#3d9970;color:#fff}.pill.asset{background:#4a7de8;color:#fff}
+.bubble{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:13px;line-height:1.5;margin-bottom:8px;position:relative}
+.bubble:after{content:"";position:absolute;left:44px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.modal{position:fixed;inset:0;background:rgba(40,25,10,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modalCard{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:480px;max-height:86vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:pop .22s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 110px;box-shadow:0 -8px 30px rgba(0,0,0,.25);max-height:75vh;overflow-y:auto}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,251,243,.96);border-top:2px solid var(--line);display:flex;align-items:flex-end;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.bbBtn{background:none;border:none;font-size:11px;font-weight:800;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 8px;cursor:pointer}
+.bbBtn .bi{font-size:23px}
+.bbBtn.on{color:var(--accent)}
+.bigYear{width:84px;height:84px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:21px;font-weight:900;box-shadow:0 6px 0 #c24e33,0 10px 18px rgba(0,0,0,.25);cursor:pointer;margin-top:-26px}
+.bigYear:active{transform:translateY(3px);box-shadow:0 3px 0 #c24e33}
+.bigYear:disabled{opacity:.45;box-shadow:0 6px 0 #999}
+.wrap{padding-bottom:130px}
 </style>
 </head>
 <body>
@@ -108,8 +125,25 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 </div>
 
 <div id="gameScreen" class="hidden">
-<div class="topbar"><span id="tbAge">20歳</span><span id="tbGen">1代目</span><span class="money" id="tbMoney">¥0万</span></div>
+<div class="hud">
+<span class="pill" id="tbAge">20歳</span><span class="pill" id="tbGen">1代目</span>
+<span class="pill money" id="tbMoney">¥0万</span><span class="pill happy" id="hudHappy">😊 -</span><span class="pill asset" id="hudAssets">💎 -</span>
+</div>
+<div id="eventModal" class="modal hidden"><div class="modalCard"><div id="eventBox"></div></div></div>
+<div id="actionSheet" class="sheet hidden">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;font-size:17px">🎯 今年の行動 <span class="note" id="actionNote">（1年に1つ）</span></div><button class="btn sub small" style="width:auto;padding:8px 14px;margin:0" onclick="toggleSheet(false)">✕ 閉じる</button></div>
+<div class="grid2" id="actionGrid" style="margin-top:10px"></div>
+</div>
+<div class="bottombar">
+<button class="bbBtn on" id="tab-life" onclick="showTab('life')"><span class="bi">🏠</span>人生</button>
+<button class="bbBtn" id="tab-tree" onclick="showTab('tree')"><span class="bi">🌳</span>家系図</button>
+<button class="bigYear" id="nextYearBtn" onclick="nextYear()">＋1年</button>
+<button class="bbBtn" id="tab-asset" onclick="showTab('asset')"><span class="bi">💰</span>資産</button>
+<button class="bbBtn" id="tab-log" onclick="showTab('log')"><span class="bi">📜</span>記録</button>
+<button class="bbBtn" onclick="toggleSheet(true)"><span class="bi">🎯</span>行動</button>
+</div>
 <div class="card" style="padding:10px 14px">
+<div class="bubble" id="bubble">家族の物語が始まる…</div>
 <div id="sceneBox"></div>
 <div style="font-weight:800;font-size:13px;margin:8px 0 2px">👨‍👩‍👧 わが家のみんな</div>
 <div class="famRow" id="famRow"></div>
@@ -122,23 +156,18 @@ input[type=text]{width:100%;font-size:17px;padding:12px;border:2px solid var(--l
 </div>
 </div>
 <div class="card" id="statCard"></div>
-<div class="tabs">
-<button id="tab-life" class="on" onclick="showTab('life')">📖 人生</button>
-<button id="tab-tree" onclick="showTab('tree')">🌳 家系図</button>
-<button id="tab-asset" onclick="showTab('asset')">🏡 資産</button>
-</div>
 <div id="panel-life">
-<div class="card" id="eventBox"></div>
-<button class="btn yearBtn" id="nextYearBtn" onclick="nextYear()">⏩ 1年進む</button>
-<div class="card">
-<div style="font-weight:800;margin-bottom:6px">🎯 今年の行動 <span class="note" id="actionNote">（1年に1つ）</span></div>
-<div class="grid2" id="actionGrid"></div>
-</div>
-<div class="card">
-<div style="font-weight:800;margin-bottom:4px">📜 家族の記録</div>
-<div class="log" id="logBox"></div>
+<div class="card" id="promptCard" style="text-align:center">
+<div style="font-size:17px;font-weight:800">👇 下の丸いボタンで1年進めよう</div>
+<p class="note" style="margin:6px 0 0">イベントはポップアップで出るよ。1年に1回、下の「🎯行動」から勉強・運動・恋愛などの行動もできる。</p>
 </div>
 <button class="btn sub small" onclick="resetGame()">最初からやり直す（データ削除）</button>
+</div>
+<div id="panel-log" class="hidden">
+<div class="card">
+<div style="font-weight:800;margin-bottom:4px">📜 家族の記録</div>
+<div class="log" id="logBox" style="max-height:none"></div>
+</div>
 </div>
 <div id="panel-tree" class="hidden">
 <div class="card"><div style="font-weight:800;margin-bottom:4px">🌳 ファミリーツリー</div><div id="treeBox"></div></div>
@@ -505,9 +534,10 @@ S.house=id;addLog(S.age,h.name+"に引っ越した");save();render();
 }
 // ===== 描画 =====
 function showTab(t){
-["life","tree","asset"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==t);document.getElementById("tab-"+x).classList.toggle("on",x===t)});
+["life","tree","asset","log"].forEach(function(x){document.getElementById("panel-"+x).classList.toggle("hidden",x!==t);document.getElementById("tab-"+x).classList.toggle("on",x===t)});
 render();
 }
+function toggleSheet(open){document.getElementById("actionSheet").classList.toggle("hidden",!open)}
 function stageIcon(age,gender){if(age<3)return "👶";if(age<13)return gender==="男"?"👦":"👧";if(age<20)return gender==="男"?"🧑":"👩";if(age<60)return gender==="男"?"👨":"👩";return gender==="男"?"👴":"👵"}
 function bar(label,val,color){return '<div class="bar"><div class="lab"><span>'+label+'</span><span>'+val+'</span></div><div class="track"><div class="fill" style="width:'+val+'%;background:'+color+'"></div></div></div>'}
 function render(){
@@ -515,6 +545,12 @@ if(!S)return;
 document.getElementById("tbAge").textContent=S.age+"歳";
 document.getElementById("tbGen").textContent=S.gen+"代目";
 document.getElementById("tbMoney").textContent=moneyFmt(S.money);
+document.getElementById("hudHappy").textContent="😊 "+familyHappy();
+document.getElementById("hudAssets").textContent="💎 "+moneyFmt(totalAssets());
+if(S.log.length){var lt=S.log[0].txt;document.getElementById("bubble").textContent=S.log[0].age+"歳："+(lt.length>72?lt.slice(0,72)+"…":lt)}
+document.getElementById("eventModal").classList.toggle("hidden",!S.flags.evPending);
+document.getElementById("promptCard").classList.toggle("hidden",!!S.flags.evPending);
+if(S.actionUsed)toggleSheet(false);
 // 家族カード
 var fc='<div class="famCard"><div class="fi">'+stageIcon(S.age,S.gender)+'</div><div class="fn">'+S.name+'</div><div class="fd">'+S.age+'歳・当主<br>'+(S.job?S.job.name:"無職")+'</div><div class="miniBar"><div style="width:'+S.happy+'%"></div></div></div>';
 if(S.partner)fc+='<div class="famCard"><div class="fi">'+S.partner.icon+'</div><div class="fn">'+S.partner.name+'</div><div class="fd">'+S.partner.age+'歳<br>'+(S.married?"配偶者":S.partner.job)+'</div><div class="miniBar"><div style="width:'+S.partner.happy+'%"></div></div></div>';
@@ -538,8 +574,8 @@ bar("❤️ 健康",S.health,"#e84a6a")+bar("😊 幸福度（本人）",S.happy
 '<div class="kv"><span>👨‍👩‍👧 家族全員の幸福度</span><b>'+familyHappy()+'</b></div><div class="kv"><span>総資産</span><b>'+moneyFmt(totalAssets())+'</b></div>';
 var eb=document.getElementById("eventBox");
 if(curEvent){eb.innerHTML='<div class="evBanner">'+(curEvent.who?'<span class="evWho">👤 '+curEvent.who+'のイベント</span>':"")+'<div class="evTitle">'+curEvent.title+'</div></div><div class="evDesc">'+curEvent.desc+'</div>'+curEvent.choices.map(function(c,i){return '<button class="choice" onclick="chooseEv('+i+')"><b>'+c.label+'</b><span>'+(c.sub||"")+'</span></button>'}).join("")}
-document.getElementById("nextYearBtn").disabled=!!(curEvent&&S.flags.evPending);
-document.getElementById("nextYearBtn").textContent=(curEvent&&S.flags.evPending)?"👆 まず上の選択をしてね":"⏩ 1年進む（"+(S.age+1)+"歳へ）";
+document.getElementById("nextYearBtn").disabled=!!S.flags.evPending;
+document.getElementById("nextYearBtn").innerHTML=S.flags.evPending?"選択中":"＋1年";
 var acts=[];
 function A(kind,label,ok){if(ok)acts.push({kind:kind,label:label})}
 A("study","📚 自己研鑽",true);A("sport","🏃 運動する",true);A("family","👨‍👩‍👧 家族と過ごす",true);
